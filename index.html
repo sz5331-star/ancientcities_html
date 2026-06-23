@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Death &amp; Lives of Ancient Cities</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050A14;--bg1:#081220;--bg2:#0C1828;
+  --card:#0D1A2E;--card2:#10203A;
+  --border:#1A2D4A;--border2:#243A5C;
+  --text:#E2EBF5;--muted:#7090B8;--dim:#3A5070;
+  --amber:#C4902A;--amber2:#E8B045;
+  --blue:#2C7BB6;--green:#2A9D6B;--red:#B94040;
+  --nav-h:60px;
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth;font-size:15px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg1)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);
+  background:rgba(5,10,20,0.88);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 5%}
+.nav-brand{font-family:var(--serif);font-size:16px;color:var(--amber2);
+  text-decoration:none;letter-spacing:0.02em;flex-shrink:0}
+.nav-brand span{color:var(--muted);font-size:12px;font-family:var(--sans);display:block;margin-top:-2px}
+.nav-links{display:flex;gap:22px;margin-left:auto;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:12px;font-weight:500;
+  letter-spacing:0.05em;text-transform:uppercase;transition:color .2s;
+  padding:4px 0;border-bottom:2px solid transparent}
+.nav-links a:hover,.nav-links a.active{color:var(--amber2);border-bottom-color:var(--amber)}
+
+section{padding:100px 5% 80px}
+section:first-of-type{padding-top:calc(var(--nav-h) + 60px)}
+.section-inner{max-width:1200px;margin:0 auto;width:100%}
+.section-label{font-size:11px;text-transform:uppercase;letter-spacing:0.14em;
+  color:var(--amber);font-weight:600;margin-bottom:12px}
+.section-title{font-family:var(--serif);font-size:clamp(26px,3.5vw,44px);
+  line-height:1.15;color:var(--text);margin-bottom:20px}
+.section-sub{font-size:15px;color:var(--muted);max-width:700px;line-height:1.75}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px}
+.card-title{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--dim);margin-bottom:14px;font-weight:600}
+.card h3{font-size:15px;font-weight:600;color:#c8d8f0;margin-bottom:10px}
+
+/* HERO */
+#home{min-height:100vh;
+  background:radial-gradient(ellipse 60% 50% at 70% 40%,rgba(196,144,42,0.06) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 60%,rgba(44,123,182,0.06) 0%,transparent 70%),var(--bg);
+  display:flex;flex-direction:column;justify-content:center}
+.hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:center}
+.hero-eyebrow{display:flex;align-items:center;gap:10px;font-size:11px;text-transform:uppercase;
+  letter-spacing:0.12em;color:var(--amber);font-weight:600;margin-bottom:20px}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:var(--amber);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(0.8)}}
+.hero-title{font-family:var(--serif);font-size:clamp(28px,3.8vw,52px);line-height:1.1;color:var(--text);margin-bottom:10px}
+.hero-subtitle{font-family:var(--serif);font-size:clamp(14px,1.6vw,19px);color:var(--amber);font-style:italic;margin-bottom:24px;line-height:1.4}
+.hero-desc{font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:36px;max-width:520px}
+.authors{font-size:13px;color:var(--dim);line-height:2}
+.authors strong{color:var(--muted)}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:22px 18px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+.stat-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--amber),transparent);opacity:0;transition:opacity .3s}
+.stat-card:hover::before{opacity:1}
+.stat-val{font-family:var(--serif);font-size:34px;color:var(--amber2);line-height:1}
+.stat-unit{font-size:13px;color:var(--amber);margin-left:3px}
+.stat-lbl{font-size:12px;color:var(--muted);margin-top:6px}
+.stat-sub{font-size:10px;color:var(--dim);margin-top:2px;font-family:var(--mono)}
+
+/* QUADRANT */
+.quad-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:260px;margin:0 auto}
+.quad-cell{padding:14px;border-radius:6px;text-align:center}
+.quad-cell .qnum{font-size:20px;font-family:var(--serif);font-weight:bold;line-height:1}
+.quad-cell .qlbl{font-size:10px;margin-top:4px;line-height:1.4;font-weight:500}
+.q1{background:rgba(30,60,140,0.4);border:1px solid rgba(60,100,200,0.4);color:#80a8f0}
+.q2{background:rgba(160,130,0,0.3);border:1px solid rgba(200,170,0,0.4);color:#c8a820}
+.q3{background:rgba(20,80,40,0.4);border:1px solid rgba(40,130,60,0.4);color:#60b870}
+.q4{background:rgba(120,30,30,0.4);border:1px solid rgba(180,60,60,0.4);color:#c07070}
+
+/* FIGURE */
+.fig-wrap{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.fig-wrap img{width:100%;height:auto;display:block}
+.fig-cap{padding:9px 14px;font-size:11px;color:var(--dim);line-height:1.5;
+  border-top:1px solid var(--border);background:var(--bg1)}
+.fig-cap strong{color:var(--muted)}
+
+/* PIPELINE */
+.pipe-row{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.pipe-step{flex:1;min-width:130px;background:var(--card2);border:1px solid var(--border);border-radius:10px;
+  padding:14px 12px;transition:border-color .2s,background .2s}
+.pipe-step:hover{background:#132235;border-color:var(--border2)}
+.pipe-arrow{display:flex;align-items:center;padding:0 5px;color:var(--dim);font-size:18px;flex-shrink:0}
+.pipe-icon{font-size:16px;margin-bottom:5px;color:var(--amber)}
+.pipe-name{font-size:12px;font-weight:600;color:#c5d5e8;margin-bottom:3px}
+.pipe-file{font-size:10px;color:var(--dim);font-family:var(--mono);line-height:1.5}
+.pipe-badge{display:inline-block;font-size:9px;padding:1px 7px;border-radius:10px;margin-top:5px;font-weight:500}
+.pb-r{background:#18280e;color:#6ab840;border:1px solid #2a4018}
+.pb-py{background:#101e32;color:#6a9ed0;border:1px solid #1a3050}
+
+/* TABS */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:28px;flex-wrap:wrap}
+.tab-btn{padding:9px 18px;font-size:12px;font-weight:500;color:var(--dim);
+  border:none;background:transparent;cursor:pointer;
+  border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s}
+.tab-btn.active{color:var(--amber2);border-bottom-color:var(--amber)}
+.tab-btn:hover{color:var(--muted)}
+.tab-pane{display:none}
+.tab-pane.active{display:block;animation:fadeUp .3s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{text-align:left;padding:7px 12px;border-bottom:1px solid var(--border);
+  font-size:10px;text-transform:uppercase;letter-spacing:0.07em;color:var(--dim)}
+.tbl td{padding:7px 12px;border-bottom:1px solid #0C1524}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:rgba(255,255,255,0.02)}
+.pos{color:#4ab880;font-weight:600}.neg{color:#c06060;font-weight:600}.neu{color:var(--muted)}
+
+/* CODE */
+.code-block{background:#040A14;border:1px solid var(--border);border-radius:8px;
+  padding:14px 16px;font-family:var(--mono);font-size:11.5px;color:#8AB0D0;line-height:1.7;
+  overflow-x:auto;margin:10px 0}
+.kw{color:#C4902A}.cm{color:#3A5870;font-style:italic}.fn{color:#6AB8D0}.nu{color:#8DB85A}
+
+/* FORMULA */
+.formula{padding:12px 16px;background:#040A14;border-left:3px solid var(--amber);
+  border-radius:0 8px 8px 0;font-family:var(--mono);font-size:12px;color:#c0d8f0;
+  margin:10px 0;line-height:1.9}
+
+/* TIME SERIES */
+.ts-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;
+  color:var(--amber);margin:24px 0 10px;display:flex;align-items:center;gap:10px}
+.ts-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.yr-selector{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.yr-btn{padding:6px 18px;font-size:12px;font-weight:600;font-family:var(--mono);
+  border:1px solid var(--border);border-radius:20px;background:var(--card);
+  color:var(--dim);cursor:pointer;transition:all .2s}
+.yr-btn:hover{color:var(--muted);border-color:var(--border2)}
+.yr-btn.yr-active{background:rgba(196,144,42,0.12);border-color:var(--amber);color:var(--amber2)}
+.yr-panel{display:none}
+.yr-panel.yr-visible{display:grid;grid-template-columns:1fr 1fr;gap:14px;animation:fadeUp .3s ease}
+.consec-feature{border:1px solid var(--amber);border-radius:12px;overflow:hidden;margin-bottom:14px;
+  box-shadow:0 0 24px rgba(196,144,42,0.08)}
+.consec-feature .fig-cap{border-top:1px solid var(--amber);background:rgba(196,144,42,0.06)}
+.consec-feature-label{padding:9px 14px;background:rgba(196,144,42,0.1);
+  font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--amber2)}
+.ts-period-header{display:flex;align-items:center;gap:12px;padding:12px 16px;
+  background:var(--bg1);border:1px solid var(--border);border-radius:8px;margin-bottom:12px}
+.ts-period-tag{font-family:var(--mono);font-size:11px;font-weight:700;padding:4px 12px;
+  border-radius:20px;background:rgba(196,144,42,0.15);border:1px solid var(--amber);color:var(--amber2)}
+.ts-period-desc{font-size:12px;color:var(--muted);line-height:1.5}
+.ts-arrow{display:inline-block;font-size:16px;color:var(--amber);margin:0 4px}
+
+/* FINDINGS */
+.findings-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.finding-card{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:20px;display:flex;gap:14px;align-items:flex-start;transition:border-color .25s}
+.finding-card:hover{border-color:var(--border2)}
+.finding-num{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--bg1);
+  border:1px solid var(--amber);display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:15px;color:var(--amber2)}
+.finding-text{font-size:13px;color:#b0c4d8;line-height:1.7}
+.finding-text strong{color:var(--text)}
+.finding-tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:10px;
+  margin-bottom:6px;font-weight:600;letter-spacing:0.04em}
+.ft-q1{background:#0A1430;color:#6088C0;border:1px solid #182850}
+.ft-q2{background:#201808;color:#B09030;border:1px solid #382810}
+.ft-lc{background:#101e10;color:#60a860;border:1px solid #183018}
+.ft-tr{background:#101828;color:#6090c0;border:1px solid #182840}
+.ft-nb{background:#1A100A;color:#C07040;border:1px solid #30200A}
+
+/* DATA / PIPELINE IO */
+.io-section{margin-bottom:32px}
+.io-step{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.io-step-header{background:var(--card2);padding:12px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border)}
+.io-step-num{font-family:var(--serif);font-size:18px;color:var(--amber2);flex-shrink:0;width:30px}
+.io-step-name{font-size:13px;font-weight:600;color:#c0d0e8}
+.io-step-script{font-family:var(--mono);font-size:10px;color:var(--dim);margin-left:auto}
+.io-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.io-col{padding:14px 18px}
+.io-col:first-child{border-right:1px solid var(--border)}
+.io-col-title{font-size:9px;text-transform:uppercase;letter-spacing:0.1em;color:var(--dim);margin-bottom:10px;font-weight:700}
+.io-file{padding:5px 10px;margin-bottom:5px;background:var(--bg);border-radius:5px;font-size:11px;line-height:1.5}
+.io-file .path{font-family:var(--mono);color:var(--amber);font-size:10.5px}
+.io-file .desc{color:var(--dim);font-size:10.5px}
+.io-file .src{color:var(--blue);font-size:10px}
+
+.cite-block{padding:14px 18px;background:var(--card2);border-left:3px solid var(--blue);
+  border-radius:0 8px 8px 0;font-size:12px;line-height:1.9;margin-bottom:10px}
+.cite-block .cite-title{font-weight:600;color:#b0c8e0;display:block;margin-bottom:2px}
+.cite-block .cite-ref{color:var(--dim)}
+.cite-block .cite-note{color:var(--muted);font-size:11px;font-style:italic}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+footer{border-top:1px solid var(--border);padding:36px 5%;background:var(--bg1);
+  font-size:12px;color:var(--dim);display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:16px}
+footer strong{color:var(--muted)}
+
+@media(max-width:900px){
+  .hero-grid,.grid2,.grid3,.grid4,.findings-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .nav-links a{font-size:10px;letter-spacing:0.03em}
+  .nav-links{gap:10px}
+  .pipe-arrow{display:none}
+  .pipe-row{gap:8px}
+  .io-body{grid-template-columns:1fr}
+  .io-col:first-child{border-right:none;border-bottom:1px solid var(--border)}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home" class="nav-brand">
+    AncientCity
+    <span>Urban Vitality &amp; Mobility Networks</span>
+  </a>
+  <div class="nav-links">
+    <a href="#research">Research</a>
+    <a href="#methods">Methods</a>
+    <a href="#results">Results</a>
+    <a href="#discussion">Discussion</a>
+    <a href="#findings">Findings</a>
+    <a href="#code">Code</a>
+    <a href="#data">Data</a>
+    <a href="#guide">Guide</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="section-inner">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="hero-dot"></span>
+          Working Paper · Historical Urban Economics · China 1820–2020
+        </div>
+        <h1 class="hero-title">The Death and Lives of<br>Great Ancient Cities</h1>
+        <p class="hero-subtitle">Revisiting the social reactor analogy: the fall and rise of cities shaped by mobility networks</p>
+        <p class="hero-desc">
+          Why did some Chinese cities thrive while others declined over 200 years?
+          We reconstruct historical friction surfaces from 1820 to 2015 and cross them with
+          population share shifts to classify every 5-arcmin pixel — and all 368 Chinese cities —
+          into a 2×2 quadrant: <em>Did travel get easier or harder? Did population grow or shrink?</em>
+        </p>
+        <div class="authors">
+          Shiyue Zhang &nbsp;·&nbsp; Aiyu Zheng &nbsp;·&nbsp; Mingzhen Lu<br>
+          <strong>Theory</strong>: Cattaneo et al. 2024 · <strong>Friction</strong>: Weiss et al. 2018 · Wu et al. 2025
+        </div>
+      </div>
+      <div>
+        <div class="hero-stats" style="margin-bottom:16px">
+          <div class="stat-card">
+            <div class="stat-val">368</div>
+            <div class="stat-lbl">GADM Level-2 Cities</div>
+            <div class="stat-sub">China incl. Taiwan</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">5<span class="stat-unit">′</span></div>
+            <div class="stat-lbl">Pixel Resolution</div>
+            <div class="stat-sub">~9 km · 1820 &amp; 2015</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">270</div>
+            <div class="stat-lbl">Qing Prefectures</div>
+            <div class="stat-sub">c. 1820 CE baseline</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">4</div>
+            <div class="stat-lbl">RAG Panels</div>
+            <div class="stat-sub">LC · road · infra · overall</div>
+          </div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center">
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--dim);margin-bottom:12px">The 2×2 Quadrant Framework</div>
+          <div style="font-size:10px;color:var(--dim);margin-bottom:6px;display:flex;justify-content:space-between;padding:0 26px">
+            <span>pop share −</span><span>pop share +</span>
+          </div>
+          <div class="quad-grid">
+            <div class="quad-cell q2"><div class="qnum">Q2</div><div class="qlbl">Easier travel<br>Pop. declined<br><span style="font-size:9px;opacity:.7">155 cities</span></div></div>
+            <div class="quad-cell q1"><div class="qnum">Q1</div><div class="qlbl">Easier travel<br>Pop. grew<br><span style="font-size:9px;opacity:.7">166 cities</span></div></div>
+            <div class="quad-cell q4"><div class="qnum">Q4</div><div class="qlbl">Harder travel<br>Pop. declined<br><span style="font-size:9px;opacity:.7">24 cities</span></div></div>
+            <div class="quad-cell q3"><div class="qnum">Q3</div><div class="qlbl">Harder travel<br>Pop. grew<br><span style="font-size:9px;opacity:.7">19 cities</span></div></div>
+          </div>
+          <div style="font-size:10px;color:var(--dim);margin-top:6px">RAG = ln(F₁₈₂₀/F₂₀₁₅) · rp = share₂₀₂₃ − share₁₈₂₀</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research" style="background:var(--bg1)">
+  <div class="section-inner">
+    <div class="section-label reveal">Research Question</div>
+    <h2 class="section-title reveal">Mobility networks as an explanatory framework</h2>
+    <p class="section-sub reveal" style="margin-bottom:40px">
+      The <em>social reactor</em> view holds that cities grow because density enables interaction.
+      We add a mobility layer: the <strong style="color:var(--text)">cost of traversing space</strong>
+      shapes where interaction can happen and which cities survive disruption —
+      tested over 200 years of Chinese urban history.
+    </p>
+    <div class="grid3 reveal">
+      <div class="card">
+        <div style="font-size:20px;margin-bottom:8px">📐</div>
+        <h3>Core Metric: RAG</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.7">
+          <strong style="color:#c0d0e0">Relative Accessibility Gap</strong>:
+          <code style="font-family:var(--mono);font-size:11px;color:var(--amber)">RAG = ln(F₁₈₂₀/F₂₀₁₅)</code>.
+          Positive = 1820 was harder; negative = 1820 was easier.
+          Decomposed into landcover, road, and historical infrastructure components.
+        </p>
+      </div>
+      <div class="card">
+        <div style="font-size:20px;margin-bottom:8px">👥</div>
+        <h3>Population Share Shift</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.7">
+          <code style="font-family:var(--mono);font-size:11px;color:var(--amber)">rp = share₂₀₂₃ − share₁₈₂₀</code>.
+          Normalised share isolates redistribution independent of total population growth.
+          Positive = pixel gained a larger slice of China's total population.
+        </p>
+      </div>
+      <div class="card">
+        <div style="font-size:20px;margin-bottom:8px">🔬</div>
+        <h3>Counterfactual Design</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.7">
+          Four RAG panels isolate separate drivers: <strong style="color:#c0d0e0">net landcover</strong>
+          (HYDE 3.3 human land-use change), <strong style="color:#c0d0e0">modern road</strong>
+          (Oxford MAP 2015 vs. net-LC), <strong style="color:#c0d0e0">historical infra</strong>
+          (Ming courier + navigable rivers), and <strong style="color:#c0d0e0">overall</strong> change.
+        </p>
+      </div>
+    </div>
+    <div class="grid2 reveal" style="margin-top:20px">
+      <div class="card">
+        <div class="card-title">Three Structural Hypotheses</div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--muted);line-height:1.7">
+          <div style="padding:12px 14px;background:var(--bg);border-radius:8px;border-left:3px solid var(--amber)">
+            <strong style="color:#c0d0e0">H1 — Path dependency set by 1910:</strong>
+            Yellow River diversion (1855), Taiping Rebellion, and treaty ports reshuffled population geography in ways that 1910–1982 crises could not undo. Rail replacing the Grand Canal was a structural shift; political disruptions accelerated but rarely reversed the pattern.
+          </div>
+          <div style="padding:12px 14px;background:var(--bg);border-radius:8px;border-left:3px solid var(--blue)">
+            <strong style="color:#c0d0e0">H2 — Stellar nebula by 2020:</strong>
+            Provincial capitals became gravity centres — high-density cores pulling surrounding population. Sharp contrast to 1820 flat-plain dispersal. Post-1982 expressways and HSR deepened this concentration.
+          </div>
+          <div style="padding:12px 14px;background:var(--bg);border-radius:8px;border-left:3px solid var(--green)">
+            <strong style="color:#c0d0e0">H3 — Triangle vs. single-axis structures:</strong>
+            Pearl and Yangtze Deltas form hexagonal clusters where transport amplifies density.
+            Chengdu–Chongqing is single-axis: no base until 1953 rail, then dual-core.
+            Northeast: rail-first, hinterland-last — growth stalled at 1960s peak.
+          </div>
+        </div>
+      </div>
+      <div class="fig-wrap">
+        <img src="../figures/baseline/relative_population/china_pixel_share_diff.png" alt="Population share change 1820 to 2023">
+        <div class="fig-cap"><strong>Population share shift 1820→2023</strong> — rp = share₂₀₂₃ − share₁₈₂₀. Blue = gained share; Red = lost share. Northeast corridor, Grand Canal axis, and Huai River basin show persistent decline; coastal metros and provincial capitals gained.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHODS -->
+<section id="methods">
+  <div class="section-inner">
+    <div class="section-label reveal">Methodology</div>
+    <h2 class="section-title reveal">Five-Step Pipeline: DEM to City Quadrants</h2>
+    <p class="section-sub reveal" style="margin-bottom:30px">
+      All scripts in <code style="font-family:var(--mono);font-size:12px;color:var(--amber)">scripts/FS/</code>.
+      Run sequentially. Full documentation: <code style="font-family:var(--mono);font-size:12px;color:var(--amber)">scripts/FS/method.md</code>.
+    </p>
+    <div class="pipe-row reveal" style="margin-bottom:18px">
+      <div class="pipe-step"><div class="pipe-icon">⛰</div><div class="pipe-name">Step 1 — Terrain</div><div class="pipe-file">frictionSurface.R<br>GTOPO30→Tobler<br>×elevation factor</div><span class="pipe-badge pb-r">R</span></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step"><div class="pipe-icon">🌿</div><div class="pipe-name">Step 2 — Landcover</div><div class="pipe-file">frictionSurface_landcover.R<br>×HYDE 3.3 1820<br>×PNV 15-class<br>+transport overrides</div><span class="pipe-badge pb-r">R</span></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step"><div class="pipe-icon">📊</div><div class="pipe-name">Step 3 — RAG</div><div class="pipe-file">rfs_comp.R<br>4 decomp. panels<br>1820 vs Oxford 2015</div><span class="pipe-badge pb-r">R</span></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step"><div class="pipe-icon">🗺</div><div class="pipe-name">Step 4 — Quadrants</div><div class="pipe-file">rp_vs_fs.R<br>RAG × pop share<br>→Q1–Q4 per pixel</div><span class="pipe-badge pb-r">R</span></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step"><div class="pipe-icon">🏙</div><div class="pipe-name">Step 5 — Cities</div><div class="pipe-file">city_quadrant_wt.R<br>cos-lat weighted mean<br>→Q1–Q4 per city</div><span class="pipe-badge pb-r">R</span></div>
+    </div>
+    <div class="grid2 reveal">
+      <div>
+        <div class="card" style="margin-bottom:14px">
+          <div class="card-title">Key Equations (Steps 1–2)</div>
+          <div class="formula">
+            elev_factor(z) = 1.016 × exp(−0.0001072 × z)<br>
+            tobler(θ) = 5.0 × exp(−3.5 × |tan(θ) + 0.05|) [km/h]<br>
+            friction = 60 / (1000 × speed × elev_factor)  [min/m]<br><br>
+            weighted_speed = cf×2.50 + gf×4.86 + uf×5.00<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ other_frac × pnv_speed_cell<br>
+            friction_lc = friction_terrain × (5.0 / weighted_speed)
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Step 3 — RAG Decomposition</div>
+          <table class="tbl">
+            <thead><tr><th>Panel</th><th>Formula</th><th>Isolates</th></tr></thead>
+            <tbody>
+              <tr><td style="color:var(--amber)">(b)</td><td style="font-family:var(--mono);font-size:10px">ln(netlc₁₈₂₀/netlc₂₀₁₅)</td><td style="color:var(--muted)">Vegetation change</td></tr>
+              <tr><td style="color:var(--blue)">(c)</td><td style="font-family:var(--mono);font-size:10px">ln(netlc₂₀₁₅/oxford₂₀₁₅)</td><td style="color:var(--muted)">Modern road benefit</td></tr>
+              <tr><td style="color:var(--green)">(d)</td><td style="font-family:var(--mono);font-size:10px">ln(netlc₁₈₂₀/friction₁₈₂₀)</td><td style="color:var(--muted)">Courier + river legacy</td></tr>
+              <tr><td style="color:#c0d0e0"><strong>(e)</strong></td><td style="font-family:var(--mono);font-size:10px">ln(friction₁₈₂₀/oxford₂₀₁₅)</td><td style="color:var(--muted)"><strong>Overall 1820→2015</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:14px">
+          <div class="card-title">Transport Priority Stack (1820)</div>
+          <table class="tbl">
+            <thead><tr><th>Layer</th><th>Speed</th><th>Priority</th><th>Coverage</th></tr></thead>
+            <tbody>
+              <tr><td style="color:#c0d0e0">Ming courier roads</td><td class="pos" style="font-family:var(--mono)">6 km/h</td><td style="color:#c08040">Highest</td><td style="color:var(--dim)">1,043 segments</td></tr>
+              <tr><td style="color:#c0d0e0">Navigable rivers</td><td class="pos" style="font-family:var(--mono)">10 km/h</td><td style="color:#7090c0">Medium</td><td style="color:var(--dim)">7,602 segments</td></tr>
+              <tr><td style="color:#8090a0">Terrain × HYDE × PNV</td><td style="color:var(--dim);font-family:var(--mono)">1.6–5.0</td><td style="color:var(--dim)">Base</td><td style="color:var(--dim)">All other cells</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-title">Step 5b — City Classification</div>
+          <div class="formula" style="margin-top:0">
+            wt = cos(lat × π / 180) &nbsp;&nbsp;<span class="cm">-- cos-lat area weight</span><br>
+            sf_wt = weighted.mean(fs_RAG, wt)<br>
+            rp_wt = weighted.mean(rp_diff, wt)<br>
+            Q ← sign(sf_wt) × sign(rp_wt)
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;font-size:12px;margin-top:12px">
+            <div style="display:flex;justify-content:space-between"><span style="color:#6088C0">Q1 — easier + pop grew</span><span class="pos">166</span></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:#B09030">Q2 — easier + pop declined</span><span class="neg">155</span></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:#50A060">Q3 — harder + pop grew</span><span style="color:#4ab880">19</span></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:#B06060">Q4 — harder + pop declined</span><span style="color:#c06060">24</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" style="background:var(--bg1)">
+  <div class="section-inner">
+    <div class="section-label reveal">Results</div>
+    <h2 class="section-title reveal">Friction Surfaces, RAG Decomposition &amp; City Quadrants</h2>
+
+    <div class="tabs reveal">
+      <button class="tab-btn active" data-tab="friction">Friction Maps</button>
+      <button class="tab-btn" data-tab="rag">RAG Decomposition</button>
+      <button class="tab-btn" data-tab="quadrant">City Quadrants</button>
+      <button class="tab-btn" data-tab="timeseries">Time Series</button>
+    </div>
+
+    <!-- FRICTION -->
+    <div class="tab-pane active" id="tab-friction">
+      <div class="grid2">
+        <div class="fig-wrap">
+          <img src="../figures/frictionsurface/RFScomp_a1_friction1820.png" alt="1820 Qing friction surface">
+          <div class="fig-cap"><strong>1820 Qing friction surface</strong> — terrain × HYDE 3.3 landcover × Ming courier roads + navigable rivers. Median 0.02486 min/m. Mountains, dense forests, and wetlands show high friction (red). Grand Canal axis and Yangtze main stem visible as low-friction corridors.</div>
+        </div>
+        <div class="fig-wrap">
+          <img src="../figures/frictionsurface/RFScomp_a_friction2015.png" alt="Oxford MAP 2015 friction surface">
+          <div class="fig-cap"><strong>Oxford MAP 2015 friction surface</strong> (Weiss et al. 2018) — road-speed-centred, infrastructure-based. Median 0.02224 min/m (~20% faster than 1820). Motorways along Yellow River, coastal corridors, and Northeast rail network produce sharp low-friction axes.</div>
+        </div>
+      </div>
+      <div class="grid2" style="margin-top:14px">
+        <div class="fig-wrap">
+          <img src="../figures/frictionsurface/friction_all4.png" alt="Friction surfaces 1910-1982">
+          <div class="fig-cap"><strong>Friction surfaces 1910, 1953, 1964, 1982</strong> — progressive rail expansion layered onto HYDE + PNV + navigable rivers + Ming courier roads. Each year adds rail segments active in that period.</div>
+        </div>
+        <div class="fig-wrap">
+          <img src="../figures/frictionsurface/lca_decomposition.png" alt="Landcover decomposition 1820-1982">
+          <div class="fig-cap"><strong>Landcover decomposition 1820–1982</strong> — RAG split into LC component and transport component by period. 1953→1982 dominated by LC: deforestation converted slow forests (1.62–3.24 km/h) to faster grazing land (4.86 km/h).</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RAG -->
+    <div class="tab-pane" id="tab-rag">
+      <div class="grid2">
+        <div class="fig-wrap">
+          <img src="../figures/frictionsurface/RFScomp_b_RAG_landcover.png" alt="RAG panel b - net landcover effect">
+          <div class="fig-cap"><strong>(b) Net landcover effect</strong> = ln(netlc₁₈₂₀/netlc₂₀₁₅). Green = 1820 landcover was harder (traversability improved). Red = 1820 was easier (cropland/forest changes degraded access). Captures HYDE 3.3 human land-use changes 1820→2015.</div>
+        </div>
+        <div class="fig-wrap">
+          <img src="../figures/frictionsurface/RFScomp_c_RAG_modern_road.png" alt="RAG panel c - modern road effect">
+          <div class="fig-cap"><strong>(c) Net modern road effect</strong> = ln(netlc₂₀₁₅/oxford₂₀₁₅). Modern infrastructure benefit beyond landcover: motorways along Yellow River, Yangtze corridor, coastal expressways, and Northeast rail corridors produce strong green signal.</div>
+        </div>
+      </div>
+      <div class="grid2" style="margin-top:14px">
+        <div class="fig-wrap">
+          <img src="../figures/frictionsurface/RFScomp_d_RAG_hist_infra.png" alt="RAG panel d - historical infrastructure legacy">
+          <div class="fig-cap"><strong>(d) Historical infrastructure legacy</strong> = ln(netlc₁₈₂₀/friction₁₈₂₀). Isolates exactly the cells where Ming courier roads and navigable rivers reduced friction below terrain+LC baseline. Grand Canal axis, Yangtze, and Ling Canal crossing are precisely recoverable.</div>
+        </div>
+        <div class="fig-wrap">
+          <img src="../figures/frictionsurface/RFScomp_e_RAG_overall.png" alt="RAG panel e - overall 1820-2015 change">
+          <div class="fig-cap"><strong>(e) Overall RAG 1820→2015</strong> = ln(friction₁₈₂₀/oxford₂₀₁₅). Key composite surface used in Steps 4–5. Green = improved accessibility (dominant). Red = degraded — limited to Qinghai-Tibet plateau and remote inland basins.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUADRANT -->
+    <div class="tab-pane" id="tab-quadrant">
+      <div class="grid2">
+        <div class="fig-wrap">
+          <img src="../figures/rp_vs_fs/rp_vs_fs_quad.png" alt="Pixel-level 4-quadrant map">
+          <div class="fig-cap"><strong>Pixel-level quadrant map</strong> — 5-arcmin cells classified by RAG × rp. 66% of cells saw friction decrease; only 16% gained population share. Access improvement was broad; population growth was spatially concentrated.</div>
+        </div>
+        <div class="fig-wrap">
+          <img src="../figures/rp_vs_fs/city_quadrant_wt_map.png" alt="City-level quadrant choropleth">
+          <div class="fig-cap"><strong>City-level choropleth</strong> (368 GADM cities) — cos-lat area-weighted Q1–Q4. Q2 (easier + declined) dominates interior provinces. Q1 (easier + grew) clusters in coastal deltas and provincial capitals. Q4 (harder + declined) concentrated in Qinghai-Tibet plateau.</div>
+        </div>
+      </div>
+      <div class="grid2" style="margin-top:14px">
+        <div class="fig-wrap">
+          <img src="../figures/rp_vs_fs/rp_vs_fs_scatter.png" alt="Friction vs population scatter">
+          <div class="fig-cap"><strong>Pixel-level scatter: RAG vs rp</strong> — each dot = one 5-arcmin cell. Most cells improved in access (right of zero) but also lost population share (below zero). Only a small cluster in upper-right (Q1) shows both gains simultaneously.</div>
+        </div>
+        <div class="fig-wrap">
+          <img src="../figures/rp_vs_fs/city_quadrant_wt_scatter.png" alt="City-level weighted scatter">
+          <div class="fig-cap"><strong>City-level weighted scatter</strong> — sf_wt_mean vs rp_wt_mean × 10³. Provincial capitals labelled. sf_wt range: [−0.83, 2.93]; median 0.22. rp gains visible only in a small cluster of coastal and capital cities.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIME SERIES -->
+    <div class="tab-pane" id="tab-timeseries">
+
+      <!-- INTERACTIVE YEAR SELECTOR -->
+      <div class="ts-label">Population Share &amp; Friction Surface — by Year</div>
+      <div class="yr-selector" id="yr-selector">
+        <button class="yr-btn yr-active" data-yr="1820">1820</button>
+        <button class="yr-btn" data-yr="1910">1910</button>
+        <button class="yr-btn" data-yr="1953">1953</button>
+        <button class="yr-btn" data-yr="1964">1964</button>
+        <button class="yr-btn" data-yr="1982">1982</button>
+        <button class="yr-btn" data-yr="2020">2020</button>
+      </div>
+
+      <div id="yr-panel-1820" class="yr-panel yr-visible">
+        <div class="fig-wrap">
+          <img src="../figures/rp_1820vs2020/share_1820.png" alt="Pop share 1820">
+          <div class="fig-cap"><strong>Population share 1820 (Qing Jiaqing)</strong> — baseline agrarian distribution. Dispersed across North China Plain and Yangtze basin. Dense in Jiangnan, Sichuan basin, Pearl River delta. Inner Mongolia and Manchuria extremely sparse. Ming courier + Grand Canal define accessible corridors.</div>
+        </div>
+        <div class="fig-wrap">
+          <img src="../figures/frictionsurface/RFScomp_a1_friction1820.png" alt="Friction 1820">
+          <div class="fig-cap"><strong>Friction surface 1820</strong> — terrain × HYDE 3.3 landcover × Ming courier roads (6 km/h) + navigable rivers (10 km/h). Median 0.02486 min/m. Mountains, dense forests, wetlands = high friction (dark). Grand Canal axis, Yangtze, and navigable tributaries visible as low-friction corridors.</div>
+        </div>
+      </div>
+      <div id="yr-panel-1910" class="yr-panel">
+        <div class="fig-wrap">
+          <img src="../figures/rp_hyde_4years/share_1910.png" alt="Pop share 1910">
+          <div class="fig-cap"><strong>Population share 1910 (Late Qing)</strong> — structural shift from 1820. Yellow River diversion (1855) bled Shandong/Henan. Taiping Rebellion fragmented Yangtze basin; Jiangsu "flatland spread" destroyed. Northeast (闯关东) gained significantly. Grand Canal axis declines as rail supplants water transport.</div>
+        </div>
+        <div class="fig-wrap">
+          <img src="../figures/frictionsurface/friction_1910.png" alt="Friction 1910">
+          <div class="fig-cap"><strong>Friction surface 1910</strong> — 66 early rail segments active (Beijing–Wuhan, Beijing–Shenyang, Shanghai–Nanjing). Median 0.02812 min/m (slightly harder than 1820 nationally — cropland expansion penalty outweighed rail benefit). New rail corridors visible as thin low-friction lines.</div>
+        </div>
+      </div>
+      <div id="yr-panel-1953" class="yr-panel">
+        <div class="fig-wrap">
+          <img src="../figures/rp_hyde_4years/share_1953.png" alt="Pop share 1953">
+          <div class="fig-cap"><strong>Population share 1953 (First PRC census)</strong> — aftermath of Civil War. Chengdu–Chongqing rail opened 1952, visible as Sichuan uptick. Northeast industrialisation at peak. 1910 pattern consolidates: Shandong, northern Jiangsu, Jiangxi still below agrarian-era levels.</div>
+        </div>
+        <div class="fig-wrap">
+          <img src="../figures/frictionsurface/friction_1953.png" alt="Friction 1953">
+          <div class="fig-cap"><strong>Friction surface 1953</strong> — 202 rail segments active. Median 0.02802 min/m (barely changed from 1910). Rail expanded but HYDE landcover change (urban growth vs. cropland expansion) nearly cancels net-LC effect. Chengdu–Chongqing corridor first visible.</div>
+        </div>
+      </div>
+      <div id="yr-panel-1964" class="yr-panel">
+        <div class="fig-wrap">
+          <img src="../figures/rp_hyde_4years/share_1964.png" alt="Pop share 1964">
+          <div class="fig-cap"><strong>Population share 1964</strong> — post-Great Leap Forward census. Famine accelerated concentration toward provincial capitals. Third Front industrialisation begins channelling resources inland. Northeast starts plateauing. 1910 spatial pattern persists.</div>
+        </div>
+        <div class="fig-wrap">
+          <img src="../figures/frictionsurface/friction_1964.png" alt="Friction 1964">
+          <div class="fig-cap"><strong>Friction surface 1964</strong> — 294 rail segments (Baoji–Chengdu 1956, Yingtan–Xiamen 1957). Friction improvement concentrated along new corridors. Interior mountain ranges (Qinling, Hengduan) remain high-friction barriers. Landcover change modest in 1953–1964 period.</div>
+        </div>
+      </div>
+      <div id="yr-panel-1982" class="yr-panel">
+        <div class="fig-wrap">
+          <img src="../figures/rp_hyde_4years/share_1982.png" alt="Pop share 1982">
+          <div class="fig-cap"><strong>Population share 1982 (last pre-Reform census)</strong> — provincial capital gravity beginning to emerge but not yet dominant. Northeast at population-share peak before subsequent long decline. Rural–urban transfer still restricted by <em>hukou</em>. Coastal advantage not yet pronounced.</div>
+        </div>
+        <div class="fig-wrap">
+          <img src="../figures/frictionsurface/friction_1982.png" alt="Friction 1982">
+          <div class="fig-cap"><strong>Friction surface 1982</strong> — 418 rail segments. Median 0.02671 min/m. Largest friction reduction period: 1964→1982 RAG total = +0.0266, driven by LC component (+0.024). Massive deforestation during collectivisation converted slow forests (1.62–3.24 km/h) to faster grazing land (4.86 km/h).</div>
+        </div>
+      </div>
+      <div id="yr-panel-2020" class="yr-panel">
+        <div class="fig-wrap">
+          <img src="../figures/rp_1820vs2020/share_2020.png" alt="Pop share 2020">
+          <div class="fig-cap"><strong>Population share 2020</strong> — stellar nebula pattern. Provincial capitals emerged as gravity centres pulling surrounding population. Coastal deltas (Pearl River, Yangtze) dominate. Northeast and interior provinces lost significant share since 1982. Pattern structurally set by 1910; post-1982 expressways and HSR deepened concentration.</div>
+        </div>
+        <div class="fig-wrap">
+          <img src="../figures/frictionsurface/RFScomp_a_friction2015.png" alt="Friction 2015 (Oxford MAP)">
+          <div class="fig-cap"><strong>Oxford MAP 2015 friction surface</strong> (Weiss et al. 2018) — road-speed-centred reference surface. Median 0.02224 min/m (~20% faster than 1820 nationally; coastal expressways and HSR corridors 3–5× faster). Motorways along Yellow River, coastal corridor, and Northeast rail produce sharp low-friction axes.</div>
+        </div>
+      </div>
+
+      <!-- CONSECUTIVE POPULATION CHANGE: 1820→1910 FEATURED -->
+      <div class="ts-label">Consecutive Change in Population Share</div>
+      <div style="margin-bottom:12px">
+        <div class="ts-period-header">
+          <span class="ts-period-tag">Δ pop share</span>
+          <span class="ts-period-desc">share<sub>later</sub> − share<sub>earlier</sub> · Blue = gained share · Red = lost share</span>
+        </div>
+      </div>
+
+      <div class="consec-feature">
+        <div class="consec-feature-label">Critical Structural Turning Point — the shift that set 200-year trajectories</div>
+        <div class="fig-wrap" style="border:none;border-radius:0">
+          <img src="../figures/rp_hyde_4years/consec_1820_1910.png" alt="Pop change 1820-1910">
+          <div class="fig-cap" style="font-size:13px;padding:14px 18px"><strong>1820 <span class="ts-arrow">→</span> 1910 — The decisive reshuffling</strong> — Yellow River diversion (1855): massive Shandong outflow to Northeast and Inner Mongolia (闯关东). Taiping Rebellion: destroyed Jiangsu's flatland-spread model, concentrated survivors toward navigable Shanghai and Ningbo coastline. Guangzhou: lost sole treaty-port monopoly, but absorbed population from declining Guangzhou–Ganjiang corridor cities. Southwest mountain regions became refuge zones (geographic enclosure = relative stability). Shandong, northern Jiangsu, and Jiangxi fell to population-share levels they would not recover from — still visible in the 2020 map.</div>
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-top:14px">
+        <div class="fig-wrap">
+          <img src="../figures/rp_hyde_4years/consec_1910_1953.png" alt="Pop change 1910-1953">
+          <div class="fig-cap"><strong>1910 <span class="ts-arrow">→</span> 1953</strong> — Republic, WWII, Civil War. Northeast industrialisation peaks. 1910 pattern consolidates: interior provinces channelling toward coastal and capital cities.</div>
+        </div>
+        <div class="fig-wrap">
+          <img src="../figures/rp_hyde_4years/consec_1953_1964.png" alt="Pop change 1953-1964">
+          <div class="fig-cap"><strong>1953 <span class="ts-arrow">→</span> 1964</strong> — Great Leap famine. Sichuan gains (1952 rail operating). Beijing–Guangzhou corridor appears. Northeast begins to plateau.</div>
+        </div>
+      </div>
+      <div class="grid2" style="margin-top:12px">
+        <div class="fig-wrap">
+          <img src="../figures/rp_hyde_4years/consec_1964_1982.png" alt="Pop change 1964-1982">
+          <div class="fig-cap"><strong>1964 <span class="ts-arrow">→</span> 1982</strong> — Cultural Revolution, Third Front. Northeast share begins declining. Provincial capitals start pulling ahead. Hukou restricts rural–urban transfer.</div>
+        </div>
+        <div class="fig-wrap">
+          <img src="../figures/rp_hyde_4years/consec_1982_2020.png" alt="Pop change 1982-2020">
+          <div class="fig-cap"><strong>1982 <span class="ts-arrow">→</span> 2020</strong> — Reform era. Coastal deltas dominate gains. Northeast collapses. Stellar nebula pattern consolidates around provincial capitals. Expressways and HSR amplify concentration.</div>
+        </div>
+      </div>
+
+      <!-- CONSECUTIVE FRICTION RAG -->
+      <div class="ts-label">Consecutive Change in Friction Surface (RAG)</div>
+      <div style="margin-bottom:12px">
+        <div class="ts-period-header">
+          <span class="ts-period-tag">RAG = ln(F<sub>earlier</sub>/F<sub>later</sub>)</span>
+          <span class="ts-period-desc">Green = later year faster · Red = later slower · LC = landcover · TR = transport</span>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="fig-wrap">
+          <img src="../figures/frictionsurface/rag_1820_1910.png" alt="Friction RAG 1820-1910">
+          <div class="fig-cap"><strong>1820 → 1910</strong> — total RAG = −0.0073 (later slightly harder). Cropland expansion (North China Plain) worsened traversability nationally. Rail corridors benefit is spatially narrow. LC = −0.0043 dominates.</div>
+        </div>
+        <div class="fig-wrap">
+          <img src="../figures/frictionsurface/rag_1910_1953.png" alt="Friction RAG 1910-1953">
+          <div class="fig-cap"><strong>1910 → 1953</strong> — RAG ≈ 0. Rail 66→202 segments, but HYDE landcover effects cancel: urban growth (faster) vs. cropland expansion (slower) nearly equal in net-LC terms.</div>
+        </div>
+      </div>
+      <div class="grid2" style="margin-top:12px">
+        <div class="fig-wrap">
+          <img src="../figures/frictionsurface/rag_1953_1964.png" alt="Friction RAG 1953-1964">
+          <div class="fig-cap"><strong>1953 → 1964</strong> — Rail 202→294 segments (Baoji–Chengdu, Yingtan–Xiamen). Improvement concentrated along new corridors. Interior barriers remain. LC change modest.</div>
+        </div>
+        <div class="fig-wrap">
+          <img src="../figures/frictionsurface/rag_1964_1982.png" alt="Friction RAG 1964-1982">
+          <div class="fig-cap"><strong>1964 → 1982</strong> — total RAG = +0.0266 (largest period). LC = +0.024: collectivisation deforestation converted slow forests (1.6 km/h) to fast grazing (4.86 km/h). Friction paradoxically fell while population concentrated.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCUSSION -->
+<section id="discussion">
+  <div class="section-inner">
+    <div class="section-label reveal">Discussion</div>
+    <h2 class="section-title reveal">Working Notes — Authors' Interpretations</h2>
+    <p class="section-sub reveal" style="margin-bottom:36px">
+      Draft notes in <code style="font-family:var(--mono);font-size:12px;color:var(--amber)">docs/AncientCities_PaperDraft.md</code>.
+      These are interpretive observations and working hypotheses, not yet fully formalised in the paper.
+    </p>
+
+    <!-- H1 -->
+    <div class="reveal" style="margin-bottom:32px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+        <div style="padding:5px 16px;background:rgba(196,144,42,0.12);border:1px solid var(--amber);border-radius:20px;font-size:11px;font-weight:700;letter-spacing:0.08em;color:var(--amber2)">HYPOTHESIS 1</div>
+        <div style="font-size:15px;font-weight:600;color:#c0d0e8">The Long-Run Pattern Was Set by 1820–1910</div>
+      </div>
+      <div style="padding:18px 20px;background:var(--card);border:1px solid var(--border);border-radius:12px;border-left:3px solid var(--amber);font-size:14px;color:#b0c4d8;line-height:1.8;margin-bottom:16px">
+        The pattern of Chinese urban development from 1820 to 2020 was already determined in the 1820–1910 period. Short-term political decisions and military conflicts profoundly shaped subsequent urban trajectories, while even strong government support could not fundamentally reverse those trajectories. Geographic shocks — though individually recoverable — diffused their effects nationwide. The Yellow River's course change is the clearest example.
+      </div>
+      <div style="padding:16px 20px;background:var(--bg1);border:1px solid var(--border);border-radius:10px;font-size:13px;color:var(--muted);line-height:1.85;margin-bottom:16px">
+        <strong style="color:#c0d0e0">Four mechanisms reshaping 1820–1910 population geography:</strong><br><br>
+        <strong style="color:#b0b890">1. Yellow River diversion (1855)</strong> — Massive Shandong outflow to the Northeast and Inner Mongolia (the <em>Chuang Guandong</em> migration). The lower Yellow River's new course appears on the 1820→1910 diff map as a blue axis, channelling population like blood vessels toward the Northeast, the Henan hinterland, Xi'an, and the Chengdu–Chongqing basin.<br><br>
+        <strong style="color:#b0b890">2. Taiping Rebellion (1850–1864)</strong> — Reshuffled the Yangtze basin population map. Destroyed Jiangsu's "flatland spread" development model. Survivors concentrated toward navigable ports — Shanghai and Ningbo on the coastline.<br><br>
+        <strong style="color:#b0b890">3. Treaty port restructuring</strong> — After Guangzhou lost its status as China's sole treaty port, Guangzhou's own population position held, but the Guangzhou–Ganjiang corridor cities were truly impacted. Guangzhou even absorbed displaced population from these declining interior cities.<br><br>
+        <strong style="color:#b0b890">4. Southwest mountain refuge</strong> — Geographically enclosed Southwest mountain regions became zones of relatively stable population development, as populations fled war and instability in the plains.
+      </div>
+      <div style="padding:14px 18px;background:rgba(196,144,42,0.05);border:1px solid var(--border);border-radius:10px;font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:16px">
+        Until 1982, the regions disrupted in 1820–1910 continued channelling toward core cities. Shandong, northern Jiangsu, and Jiangxi's population share could not return to agrarian-era levels. Only by 1982 — with Reform and Opening Up, highway construction, and a relatively stable political and economic environment — did cities acquire the conditions for a siphon effect.
+      </div>
+      <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
+        <div style="flex:1;min-width:280px">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--dim);margin-bottom:8px">Inner Mongolia / Chahar — Qing Imperial Pasture</div>
+          <div class="fig-wrap">
+            <img src="../figures/discussion/image1.png" alt="Chahar banner area on 1820 population map">
+            <div class="fig-cap">On the 1820 map, this bright spot corresponds to the Chahar Bordered Yellow Banner, Plain White, Plain Blue, and Bordered White Banners (<em>口外察哈尔左翼四旗</em>), plus Duolun sub-prefecture, the Left-Wing Pasture of the Imperial Stud Court, and southern Xilin Gol banners. These were the Qing imperial pastoral grounds — tracing them in modern China yields nothing. They never became cities.</div>
+          </div>
+        </div>
+        <div style="flex:1.5;min-width:280px">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--dim);margin-bottom:8px">Northeast development — southward wave without population hinterland</div>
+          <div style="padding:14px 16px;background:var(--bg1);border:1px solid var(--border);border-radius:10px;font-size:13px;color:var(--muted);line-height:1.8">
+            Northeast development has a characteristic southward migration wave, but without sufficient population hinterland — vast land, sparse people. Even with railways, this fluctuation only supported the three northeastern provincial capitals (Shenyang, Changchun, Harbin). The wave could not sustain broader urban growth, and the Northeast entered long-run decline after its 1982 population-share peak.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NINGBO -->
+    <div class="reveal" style="margin-bottom:32px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+        <div style="padding:5px 16px;background:rgba(44,123,182,0.12);border:1px solid var(--blue);border-radius:20px;font-size:11px;font-weight:700;letter-spacing:0.08em;color:#80b8e0">CASE STUDY</div>
+        <div style="font-size:15px;font-weight:600;color:#c0d0e8">Ningbo — Persistent Dual-Core Structure</div>
+      </div>
+      <div style="padding:14px 18px;background:var(--card);border:1px solid var(--border);border-radius:10px;font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:14px">
+        Ningbo has always developed as a dual-core structure. Even after Taiping disruption concentrated survivors toward the coastline, Ningbo maintained two distinct population and commercial nodes rather than collapsing to a single centre. This is visible in both 1820 and 2020 snapshots.
+      </div>
+      <div class="grid2">
+        <div class="fig-wrap">
+          <img src="../figures/discussion/image2.png" alt="Ningbo 2020">
+          <div class="fig-cap"><strong>Ningbo — 2020</strong> — dual-core structure persists in modern era. Two high-density population nodes, consistent with Taiping-era coastline concentration and port-led growth.</div>
+        </div>
+        <div class="fig-wrap">
+          <img src="../figures/discussion/image3.png" alt="Ningbo 1820">
+          <div class="fig-cap"><strong>Ningbo — 1820</strong> — dual-core structure already present in Qing era. Pre-Taiping, both nodes supported by the Yangtze–coastal trade network and navigable river access.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- H2 -->
+    <div class="reveal" style="margin-bottom:32px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+        <div style="padding:5px 16px;background:rgba(196,144,42,0.12);border:1px solid var(--amber);border-radius:20px;font-size:11px;font-weight:700;letter-spacing:0.08em;color:var(--amber2)">HYPOTHESIS 2</div>
+        <div style="font-size:15px;font-weight:600;color:#c0d0e8">Triangular vs. Single-Axis Structures in 2020</div>
+      </div>
+      <div class="grid2">
+        <div>
+          <div style="padding:16px 18px;background:var(--card);border:1px solid var(--border);border-radius:10px;font-size:13px;color:var(--muted);line-height:1.85;margin-bottom:14px">
+            <strong style="color:#c0d0e0">Triangular structure</strong> (Pearl River and Yangtze River Deltas): geographically adjacent city clusters, designed development paths follow the triangular form — somewhat resembling a <strong style="color:#c0d0e0">hexagonal topology</strong>. Cities in these clusters have sufficient population base to sustain mutual reinforcement without relying entirely on transport infrastructure.
+            <br><br>
+            <em>Pearl River Delta</em>: population-driven, "flatland spread" — population provides enough support to sustain scale.<br>
+            <em>Yangtze Delta</em>: vertical development anchored on Shanghai, in a state of sustained high growth for a long period.
+          </div>
+          <div style="padding:14px 18px;background:var(--bg1);border:1px solid var(--border);border-radius:10px;font-size:13px;color:var(--muted);line-height:1.85">
+            <strong style="color:#c0d0e0">Single-axis structure</strong>: relies on transportation to break through geographic barriers. Chengdu–Chongqing is the canonical case — no functional connection until the 1952 rail opening, then a dual-core axis.
+            <br><br>
+            This bears resemblance to Skinner's analysis of rural Sichuan market hierarchies. Combined with land commodification and the division of labour, there may be something worth exploring here in terms of urban metabolic rates and labour mobility costs.
+          </div>
+          <div style="padding:12px 16px;background:var(--card2);border:1px solid var(--border);border-radius:8px;font-size:12px;color:var(--dim);margin-top:12px;line-height:1.7">
+            <strong style="color:var(--muted)">Unformed / stalled:</strong> Zhengzhou–Hefei–Wuhan–Changsha–Nanchang corridor — central region cities that never achieved triangular density.<br>
+            <strong style="color:var(--muted)">In decline:</strong> Northeast (Shenyang–Changchun–Harbin axis); Kunming; Guiyang.<br>
+            <strong style="color:var(--muted)">Cross-border single-axis:</strong> Guangxi — Nanning–Guilin internally + Nanning–Yulin toward Guangdong.
+          </div>
+        </div>
+        <div class="fig-wrap">
+          <img src="../figures/discussion/image4.png" alt="Triangular and single-axis structures 2020">
+          <div class="fig-cap"><strong>Triangular vs. single-axis structures (2020)</strong> — high population-share pixels reveal the two morphologies. Pearl River and Yangtze Deltas form hexagonal-like clusters. Chengdu–Chongqing is a single axis. Northeast shows linear decay from a rail-first, hinterland-last development model.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMENTARY -->
+    <div class="reveal">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+        <div style="padding:5px 16px;background:rgba(42,157,107,0.1);border:1px solid var(--green);border-radius:20px;font-size:11px;font-weight:700;letter-spacing:0.08em;color:#60c890">COMMENTARY</div>
+        <div style="font-size:15px;font-weight:600;color:#c0d0e8">Urban Metabolism &amp; Division of Labour</div>
+      </div>
+      <div class="grid2">
+        <div style="padding:18px 20px;background:var(--card);border:1px solid var(--border);border-radius:12px;font-size:13px;color:var(--muted);line-height:1.85">
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--dim);margin-bottom:10px">From Jose — Urban Metabolics</div>
+          All complex systems are non-extensive. The "stellar nebula" analogy is good for communication, but requires quantitative grounding to carry explanatory power. The concepts of <strong style="color:#c0d0e0">industrial ecology</strong> and <strong style="color:#c0d0e0">urban metabolism</strong> may offer a bridge:
+          <blockquote style="border-left:2px solid var(--green);padding-left:12px;margin:12px 0;font-style:italic;color:#90a8c0">
+            A population cannot specialise beyond subsistence unless it secures an energy surplus that frees individuals from direct resource extraction and supports coordination, transport, and exchange. In cities, the division of labour manifests as agglomeration effects — productivity gains, knowledge spillovers, and matching efficiencies that arise from clustering diverse activities.
+          </blockquote>
+          Use measurable material flows to quantify the link between energy regimes and the social structure of cities: <strong style="color:#c0d0e0">metabolic rate</strong>.
+        </div>
+        <div style="padding:18px 20px;background:var(--card);border:1px solid var(--border);border-radius:12px;font-size:13px;color:var(--muted);line-height:1.85">
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--dim);margin-bottom:10px">Open Questions</div>
+          How does the friction surface connect to material flows? Is the key interaction between <strong style="color:#c0d0e0">city A and city B</strong>, or between <strong style="color:#c0d0e0">a city and its surrounding hinterland</strong>?
+          <br><br>
+          Population distribution is a <strong style="color:#c0d0e0">non-linear outcome</strong>. How do we explain the pattern that formed over 200 years into today's landscape? How do we combine scientific data with social-historical conclusions?
+          <br><br>
+          Is China's pattern unique? Can the difference between 1820 and 2020 be focused on the <strong style="color:#c0d0e0">division of labour</strong> — quantifying the friction surface's influence on labour through land value ↔ labour costs, population inflow and outflow, grain supply, and demographic structure?
+          <br><br>
+          <div style="font-size:11px;color:var(--dim);border-top:1px solid var(--border);padding-top:10px;margin-top:4px">
+            Connections with Skinner's Sichuan market hierarchies · Land commodification · Urban metabolic rate · Agglomeration vs. dispersal dynamics
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINDINGS -->
+<section id="findings">
+  <div class="section-inner">
+    <div class="section-label reveal">Key Findings</div>
+    <h2 class="section-title reveal">What 200 Years of Friction &amp; Population Reveal</h2>
+    <div class="findings-grid reveal">
+      <div class="finding-card">
+        <div class="finding-num">1</div>
+        <div>
+          <div><span class="finding-tag ft-q2">Q2 dominant</span></div>
+          <div class="finding-text"><strong>----</div>
+        </div>
+      </div>
+      <div class="finding-card">
+        <div class="finding-num">2</div>
+        <div>
+          <div><span class="finding-tag ft-q1">Q1 coastal</span></div>
+          <div class="finding-text"><strong>-------</div>
+        </div>
+      </div>
+      <div class="finding-card">
+        <div class="finding-num">3</div>
+        <div>
+          <div><span class="finding-tag ft-nb">Path set by 1910</span></div>
+          <div class="finding-text"><strong>----</strong> </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CODE -->
+<section id="code" style="background:var(--bg1)">
+  <div class="section-inner">
+    <div class="section-label reveal">Code Reference</div>
+    <h2 class="section-title reveal">scripts/FS/ — Active Pipeline</h2>
+    <p class="section-sub reveal" style="margin-bottom:26px">
+      Full documentation in <code style="font-family:var(--mono);font-size:12px;color:var(--amber)">scripts/FS/method.md</code>.
+      CRS: ESRI:102012 (Asia LCC) internally; WGS84 (EPSG:4326) for all outputs.
+    </p>
+    <div class="grid2 reveal">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="card">
+          <div class="card-title">frictionSurface.R — Step 1 · terrain</div>
+          <div class="code-block">
+<span class="cm"># GTOPO30 DEM → 1 km LCC terrain friction</span><br>
+dem    &lt;- <span class="fn">rast</span>(<span style="color:#8090A8">"data/mn30_grd/mn30_grd"</span>)<br>
+slope  &lt;- <span class="fn">terrain</span>(dem, v=<span style="color:#8090A8">"slope"</span>, unit=<span style="color:#8090A8">"degrees"</span>)<br>
+tobler &lt;- <span class="nu">5.0</span> * <span class="fn">exp</span>(-<span class="nu">3.5</span> * <span class="fn">abs</span>(<span class="fn">tan</span>(slope*pi/<span class="nu">180</span>)+<span class="nu">0.05</span>))<br>
+elev_f &lt;- <span class="nu">1.016</span> * <span class="fn">exp</span>(-<span class="nu">0.0001072</span> * dem)<br>
+fr     &lt;- <span class="nu">60</span> / (<span class="nu">1000</span> * tobler * elev_f)  <span class="cm"># min/m</span>
+          </div>
+          <div style="font-size:10px;color:var(--dim);margin-top:4px;font-family:var(--mono)">→ data/processed/surface/friction_tobler_elev_30m.tif</div>
+        </div>
+        <div class="card">
+          <div class="card-title">frictionSurface_landcover.R — Step 2 · HYDE + PNV + transport</div>
+          <div class="code-block">
+<span class="cm"># HYDE 3.3 fractions (force EPSG:4326)</span><br>
+<span class="fn">crs</span>(crop) &lt;- <span style="color:#8090A8">"EPSG:4326"</span><br>
+cf  &lt;- crop / cell_area    <span class="cm"># dimensionless</span><br>
+ws  &lt;- cf*<span class="nu">2.50</span> + gf*<span class="nu">4.86</span> + uf*<span class="nu">5.00</span> + of*pnv<br>
+fr_lc  &lt;- fr_terrain * (<span class="nu">5.0</span> / ws)<br>
+<span class="cm"># Transport overrides (courier &gt; river &gt; terrain×LC)</span><br>
+fr_lc[courier_mask] &lt;- <span class="nu">60</span>/(<span class="nu">1000</span>*<span class="nu">6.0</span>)<br>
+fr_lc[river_mask]   &lt;- <span class="nu">60</span>/(<span class="nu">1000</span>*<span class="nu">10.0</span>)
+          </div>
+          <div style="font-size:10px;color:var(--dim);margin-top:4px;font-family:var(--mono)">→ data/processed/surface/friction_surface_china.tif</div>
+        </div>
+        <div class="card">
+          <div class="card-title">rfs_comp.R — Step 3 · RAG decomposition</div>
+          <div class="code-block">
+sf_RAG   &lt;- <span class="fn">log</span>(f_1820 / oxford_2015)   <span class="cm"># (e) overall</span><br>
+RAG_lc   &lt;- <span class="fn">log</span>(netlc_1820 / netlc_2015) <span class="cm"># (b) landcover</span><br>
+RAG_road &lt;- <span class="fn">log</span>(netlc_2015 / oxford_2015)<span class="cm"># (c) modern road</span><br>
+RAG_inf  &lt;- <span class="fn">log</span>(netlc_1820 / f_1820)     <span class="cm"># (d) infra legacy</span>
+          </div>
+          <div style="font-size:10px;color:var(--dim);margin-top:4px;font-family:var(--mono)">→ data/rp_vs_fs/sf_RAG.tif (key input for Steps 4–5)</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="card">
+          <div class="card-title">rp_vs_fs.R — Step 4 · pixel quadrants</div>
+          <div class="code-block">
+<span class="cm"># Population share change 1820 → 2023</span><br>
+tot_20 &lt;- <span class="fn">global</span>(pop_2023, <span style="color:#8090A8">"sum"</span>, na.rm=T)[[1]]<br>
+tot_18 &lt;- <span class="fn">global</span>(pop_1820, <span style="color:#8090A8">"sum"</span>, na.rm=T)[[1]]<br>
+rp &lt;- pop_2023/tot_20 - pop_1820/tot_18<br>
+<span class="cm"># Quadrant assignment</span><br>
+quad &lt;- <span class="fn">ifel</span>(sf_RAG&gt;=<span class="nu">0</span> &amp; rp&gt;=<span class="nu">0</span>, <span class="nu">1</span>,<br>
+          <span class="fn">ifel</span>(sf_RAG&gt;=<span class="nu">0</span> &amp; rp&lt;<span class="nu">0</span>,  <span class="nu">2</span>,<br>
+          <span class="fn">ifel</span>(sf_RAG&lt;<span class="nu">0</span>  &amp; rp&gt;=<span class="nu">0</span>, <span class="nu">3</span>, <span class="nu">4</span>)))
+          </div>
+          <div style="font-size:10px;color:var(--dim);margin-top:4px;font-family:var(--mono)">→ data/rp_vs_fs/quadrant.tif + fs_RAG.tif + rp_share_diff.tif</div>
+        </div>
+        <div class="card">
+          <div class="card-title">city_quadrant_wt.R — Step 5b · city classification</div>
+          <div class="code-block">
+<span class="cm"># cos-lat area-weighted mean per GADM L2 city</span><br>
+wt    &lt;- <span class="fn">cos</span>(lat * pi / <span class="nu">180</span>)<br>
+sf_wt &lt;- <span class="fn">weighted.mean</span>(fs_vals, wt_vals)<br>
+rp_wt &lt;- <span class="fn">weighted.mean</span>(rp_vals, wt_vals)<br>
+cat &lt;- <span class="fn">case_when</span>(<br>
+  sf_wt&gt;=<span class="nu">0</span> &amp; rp_wt&gt;=<span class="nu">0</span> ~ <span style="color:#8090A8">"Q1"</span>,<br>
+  sf_wt&gt;=<span class="nu">0</span> &amp; rp_wt&lt;<span class="nu">0</span>  ~ <span style="color:#8090A8">"Q2"</span>,<br>
+  sf_wt&lt;<span class="nu">0</span>  &amp; rp_wt&gt;=<span class="nu">0</span> ~ <span style="color:#8090A8">"Q3"</span>, .default=<span style="color:#8090A8">"Q4"</span>)
+          </div>
+          <div style="font-size:10px;color:var(--dim);margin-top:4px;font-family:var(--mono)">→ data/rp_vs_fs/city_quadrant_wt.csv + .geojson</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Supporting scripts</div>
+          <table class="tbl">
+            <thead><tr><th>Script</th><th>Role</th></tr></thead>
+            <tbody>
+              <tr><td style="font-family:var(--mono);font-size:10px;color:var(--amber)">accumulatedCost.R</td><td style="color:var(--muted)">270×270 cost matrix via terra::costDist</td></tr>
+              <tr><td style="font-family:var(--mono);font-size:10px;color:var(--blue)">fs_trans.py</td><td style="color:var(--muted)">Ming multimodal network centrality (networkx)</td></tr>
+              <tr><td style="font-family:var(--mono);font-size:10px;color:var(--blue)">accessible_population.py</td><td style="color:var(--muted)">1-day / 1-week / 1-month catchments</td></tr>
+              <tr><td style="font-family:var(--mono);font-size:10px;color:var(--amber)">landcover_analysis.R</td><td style="color:var(--muted)">Time-series LC decomp 1820–1982</td></tr>
+              <tr><td style="font-family:var(--mono);font-size:10px;color:var(--amber)">frictionSurface_4years.R</td><td style="color:var(--muted)">Friction surfaces 1910/1953/1964/1982</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DATA — PIPELINE-ORGANIZED I/O -->
+<section id="data">
+  <div class="section-inner">
+    <div class="section-label reveal">Data</div>
+    <h2 class="section-title reveal">Inputs, Outputs &amp; Citations by Pipeline Step</h2>
+    <p class="section-sub reveal" style="margin-bottom:32px">
+      Each step reads the outputs of the previous step. ⚠ = gitignored raw GIS data (CHGIS license); only derived outputs are committed.
+    </p>
+
+    <!-- STEP 1 -->
+    <div class="io-section reveal">
+      <div class="io-step">
+        <div class="io-step-header">
+          <div class="io-step-num">1</div>
+          <div class="io-step-name">Terrain Friction</div>
+          <div class="io-step-script">frictionSurface.R</div>
+        </div>
+        <div class="io-body">
+          <div class="io-col">
+            <div class="io-col-title">Inputs</div>
+            <div class="io-file">
+              <div class="path">data/mn30_grd/mn30_grd</div>
+              <div class="desc">GTOPO30 global DEM · ArcInfo Grid · 30 arcsec (~1 km) · WGS84 · INT2S</div>
+              <div class="src">USGS EROS 1997 · doi:10.5066/F7DF6PQS</div>
+            </div>
+            <div class="io-file" style="margin-top:6px">
+              <div class="path">data/administration/1820府级界线/ ⚠</div>
+              <div class="desc">PII_Boun_1820_Pref.TAB · MapInfo TAB · ~270 Qing prefectures · spatial clip mask</div>
+              <div class="src">CHGIS V6 · Harvard/Fudan 2016</div>
+            </div>
+          </div>
+          <div class="io-col">
+            <div class="io-col-title">Outputs</div>
+            <div class="io-file">
+              <div class="path">data/processed/surface/friction_tobler_elev_30m.tif</div>
+              <div class="desc">Terrain-only friction · min/m · 1 km LCC · input for all downstream steps</div>
+            </div>
+            <div class="io-file" style="margin-top:6px">
+              <div class="path">data/processed/surface/dem_1km.tif</div>
+              <div class="desc">1 km DEM (metres) in LCC · template grid for Step 2</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="io-section reveal">
+      <div class="io-step">
+        <div class="io-step-header">
+          <div class="io-step-num">2</div>
+          <div class="io-step-name">Landcover + Transport Friction (1820)</div>
+          <div class="io-step-script">frictionSurface_landcover.R</div>
+        </div>
+        <div class="io-body">
+          <div class="io-col">
+            <div class="io-col-title">Inputs</div>
+            <div class="io-file">
+              <div class="path">data/processed/surface/friction_tobler_elev_30m.tif</div>
+              <div class="desc">Step 1 output (required)</div>
+            </div>
+            <div class="io-file" style="margin-top:6px">
+              <div class="path">data/HYDE3.3/cropland-ce_1820.tif<br>data/HYDE3.3/grazing_land-ce_1820.tif<br>data/HYDE3.3/urban_area-ce_1820.tif</div>
+              <div class="desc">HYDE 3.3 human land-use · km²/10 arcmin cell · OGC CRS84 — force EPSG:4326</div>
+              <div class="src">Klein Goldewijk et al. 2017 · ESSD 9</div>
+            </div>
+            <div class="io-file" style="margin-top:6px">
+              <div class="path">data/potveg_nc/vegtype_5min.nc</div>
+              <div class="desc">PNV 15-class IGBP · 5 arcmin · static · force EPSG:4326 · use method="near" for resampling</div>
+            </div>
+            <div class="io-file" style="margin-top:6px">
+              <div class="path">data/transportation/Late Ming Dynasty Courier Stations/<br>&nbsp;&nbsp;Ming_Routes_2016/Ming_Routes_2016.shp ⚠</div>
+              <div class="desc">1,043 courier route segments · Late Ming ~1550–1644 · 6 km/h override</div>
+              <div class="src">Yang Zhengtai, Mingdai Yizhankao · CHGIS 2016 (Berman et al.)</div>
+            </div>
+            <div class="io-file" style="margin-top:6px">
+              <div class="path">data/transportation/China Navigable River Network/<br>&nbsp;&nbsp;ChinaHydro_NavNet.shp ⚠</div>
+              <div class="desc">7,602 navigable river segments · EPSG:2333 (Xian80) · GBK encoding · 10 km/h override</div>
+              <div class="src">CHGIS V6 · Harvard/Fudan 2016</div>
+            </div>
+          </div>
+          <div class="io-col">
+            <div class="io-col-title">Outputs</div>
+            <div class="io-file">
+              <div class="path">data/processed/surface/friction_surface_china.tif</div>
+              <div class="desc">Final 1820 friction · terrain × (HYDE 1820 + PNV) × transport overrides · 1 km · WGS84</div>
+            </div>
+            <div class="io-file" style="margin-top:6px">
+              <div class="path">data/processed/surface/pnv_speed_1km.tif</div>
+              <div class="desc">PNV speed raster · km/h · 1 km LCC · shared with frictionSurface_4years.R</div>
+            </div>
+            <div class="io-file" style="margin-top:6px">
+              <div class="path">data/processed/surface/nav_multiplier_1km.tif</div>
+              <div class="desc">River mask raster · 0.70=navigable, 1.0=land · 1 km LCC · 4491×6977 target grid</div>
+            </div>
+            <div class="io-file" style="margin-top:6px">
+              <div class="path">figures/frictionsurface/friction_surface_china.png<br>figures/frictionsurface/landcover_surface_china.png<br>figures/frictionsurface/landcover_effect_china.png</div>
+              <div class="desc">Map outputs for 1820 friction and landcover effect</div>
+            </div>
+            <div style="margin-top:10px;padding:8px 10px;background:rgba(196,144,42,0.06);border-radius:6px;font-size:11px;color:var(--dim)">
+              ⚠ Run <strong>frictionSurface_landcover.R BEFORE frictionSurface_4years.R</strong> — it saves pnv_speed_1km.tif and courier_road_1km.tif that the 4-years script loads at shared setup.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2b -->
+    <div class="io-section reveal">
+      <div class="io-step">
+        <div class="io-step-header">
+          <div class="io-step-num" style="font-size:15px">2b</div>
+          <div class="io-step-name">Net Landcover Baseline (no transport)</div>
+          <div class="io-step-script">frictionSurface_netlandcover.R</div>
+        </div>
+        <div class="io-body">
+          <div class="io-col">
+            <div class="io-col-title">Inputs</div>
+            <div class="io-file">
+              <div class="path">data/processed/surface/friction_tobler_elev_30m.tif</div>
+              <div class="desc">Step 1 output (required)</div>
+            </div>
+            <div class="io-file" style="margin-top:6px">
+              <div class="path">data/HYDE3.3/cropland-ce_1820.tif + 2015 equivalents<br>data/HYDE3.3/2015/cropland-ce_2015.tif &nbsp;etc.</div>
+              <div class="desc">HYDE 3.3 for both 1820 AND 2015 — same format as Step 2</div>
+            </div>
+            <div class="io-file" style="margin-top:6px">
+              <div class="path">data/potveg_nc/vegtype_5min.nc</div>
+              <div class="desc">PNV 15-class (static, shared) · method="near" for all resamplings</div>
+            </div>
+          </div>
+          <div class="io-col">
+            <div class="io-col-title">Outputs</div>
+            <div class="io-file">
+              <div class="path">data/processed/surface/friction_netlc_1820.tif</div>
+              <div class="desc">Terrain × (HYDE 1820 + PNV) · no transport overrides · 5 arcmin WGS84</div>
+            </div>
+            <div class="io-file" style="margin-top:6px">
+              <div class="path">data/processed/surface/friction_netlc_2015.tif</div>
+              <div class="desc">Terrain × (HYDE 2015 + PNV) · no transport overrides · 5 arcmin WGS84</div>
+            </div>
+            <div style="margin-top:10px;padding:8px 10px;background:rgba(196,144,42,0.06);border-radius:6px;font-size:11px;color:var(--dim)">
+              PNV is static — the 1820 vs 2015 difference comes entirely from HYDE human land-use fraction changes (cropland expansion, urbanisation). No courier or river override is applied.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="io-section reveal">
+      <div class="io-step">
+        <div class="io-step-header">
+          <div class="io-step-num">3</div>
+          <div class="io-step-name">RAG Decomposition — 1820 vs Oxford 2015</div>
+          <div class="io-step-script">rfs_comp.R</div>
+        </div>
+        <div class="io-body">
+          <div class="io-col">
+            <div class="io-col-title">Inputs</div>
+            <div class="io-file">
+              <div class="path">data/processed/surface/friction_surface_china.tif</div>
+              <div class="desc">Step 2 output — full 1820 friction with transport overrides</div>
+            </div>
+            <div class="io-file" style="margin-top:6px">
+              <div class="path">data/processed/surface/friction_netlc_1820.tif<br>data/processed/surface/friction_netlc_2015.tif</div>
+              <div class="desc">Step 2b outputs — net-LC surfaces (no transport) for 1820 and 2015</div>
+            </div>
+            <div class="io-file" style="margin-top:6px">
+              <div class="path">data/2015_friction_surface_v1.geotiff-002.tif</div>
+              <div class="desc">Oxford MAP 2015 global friction · 0.5 arcmin (~1 km) · min/m · aggregated to 5 arcmin by mean</div>
+              <div class="src">Weiss et al. (2018) Nature 553, 333–336 · doi:10.1038/nature25181</div>
+            </div>
+          </div>
+          <div class="io-col">
+            <div class="io-col-title">Outputs</div>
+            <div class="io-file">
+              <div class="path">data/rp_vs_fs/sf_RAG.tif</div>
+              <div class="desc"><strong>KEY OUTPUT</strong> — overall RAG = ln(F₁₈₂₀/F₂₀₁₅) · consumed by Steps 4 &amp; 5</div>
+            </div>
+            <div class="io-file" style="margin-top:6px">
+              <div class="path">data/rp_vs_fs/RAG_landcover_effect.tif<br>data/rp_vs_fs/RAG_modern_road_effect.tif<br>data/rp_vs_fs/RAG_hist_infra_1820.tif</div>
+              <div class="desc">Decomposition panels (b), (c), (d) — saved as separate rasters</div>
+            </div>
+            <div class="io-file" style="margin-top:6px">
+              <div class="path">figures/frictionsurface/RFScomp_a_friction2015.png<br>figures/frictionsurface/RFScomp_a1_friction1820.png<br>figures/frictionsurface/RFScomp_b_RAG_landcover.png<br>figures/frictionsurface/RFScomp_c_RAG_modern_road.png<br>figures/frictionsurface/RFScomp_d_RAG_hist_infra.png<br>figures/frictionsurface/RFScomp_e_RAG_overall.png</div>
+              <div class="desc">Six map panels (a)–(e)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="io-section reveal">
+      <div class="io-step">
+        <div class="io-step-header">
+          <div class="io-step-num">4</div>
+          <div class="io-step-name">Population × Friction Quadrants (pixel level)</div>
+          <div class="io-step-script">rp_vs_fs.R</div>
+        </div>
+        <div class="io-body">
+          <div class="io-col">
+            <div class="io-col-title">Inputs</div>
+            <div class="io-file">
+              <div class="path">data/rp_vs_fs/sf_RAG.tif</div>
+              <div class="desc">Step 3 output — overall RAG surface</div>
+            </div>
+            <div class="io-file" style="margin-top:6px">
+              <div class="path">data/population_comparison/population-ce_1820.tif<br>data/population_comparison/population-ce_2023.tif</div>
+              <div class="desc">CE population series · ~10 km (5 arcmin) · float32 · nodata=−9999 · no embedded CRS → force EPSG:4326</div>
+              <div class="src">Klein Goldewijk (2005) Pop. &amp; Environment 26(4)</div>
+            </div>
+            <div class="io-file" style="margin-top:6px">
+              <div class="path">data/administration/CurrentChina/gadm41_CHN_shp.zip<br>data/administration/gadm_china/gadm41_TWN_shp/gadm41_TWN_0.shp</div>
+              <div class="desc">GADM 4.1 national boundaries (L0) for masking; Taiwan shown white in plots</div>
+              <div class="src">GADM 2023 · https://gadm.org/</div>
+            </div>
+          </div>
+          <div class="io-col">
+            <div class="io-col-title">Outputs</div>
+            <div class="io-file">
+              <div class="path">data/rp_vs_fs/fs_RAG.tif</div>
+              <div class="desc">fs surface (China extent) = RAG = ln(F₁₈₂₀/F₂₀₁₅)</div>
+            </div>
+            <div class="io-file" style="margin-top:6px">
+              <div class="path">data/rp_vs_fs/rp_share_diff.tif</div>
+              <div class="desc">rp surface = share₂₀₂₃ − share₁₈₂₀ (China extent)</div>
+            </div>
+            <div class="io-file" style="margin-top:6px">
+              <div class="path">data/rp_vs_fs/quadrant.tif</div>
+              <div class="desc">Integer 1–4 quadrant raster (China extent)</div>
+            </div>
+            <div class="io-file" style="margin-top:6px">
+              <div class="path">figures/rp_vs_fs/rp_vs_fs_quad.png<br>figures/rp_vs_fs/rp_vs_fs_scatter.png</div>
+              <div class="desc">4-colour quadrant map and scatter plot</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="io-section reveal">
+      <div class="io-step">
+        <div class="io-step-header">
+          <div class="io-step-num">5</div>
+          <div class="io-step-name">City-Level Quadrant Aggregation</div>
+          <div class="io-step-script">city_quadrant_wt.R</div>
+        </div>
+        <div class="io-body">
+          <div class="io-col">
+            <div class="io-col-title">Inputs</div>
+            <div class="io-file">
+              <div class="path">data/rp_vs_fs/fs_RAG.tif<br>data/rp_vs_fs/rp_share_diff.tif</div>
+              <div class="desc">Step 4 outputs — fs and rp surfaces</div>
+            </div>
+            <div class="io-file" style="margin-top:6px">
+              <div class="path">data/administration/CurrentChina/gadm41_CHN_2.json</div>
+              <div class="desc">GADM 4.1 · 368 level-2 cities · WGS84 · includes NL_NAME_2 (Chinese names)</div>
+              <div class="src">GADM 2023 · https://gadm.org/</div>
+            </div>
+          </div>
+          <div class="io-col">
+            <div class="io-col-title">Outputs</div>
+            <div class="io-file">
+              <div class="path">data/rp_vs_fs/city_quadrant_wt.csv</div>
+              <div class="desc">368 rows: GID_2, NAME_1, NAME_2, n_cells, sf_wt_mean, rp_wt_mean, category, category_label</div>
+            </div>
+            <div class="io-file" style="margin-top:6px">
+              <div class="path">data/rp_vs_fs/city_quadrant_wt.geojson</div>
+              <div class="desc">Same data with GADM geometry for mapping</div>
+            </div>
+            <div class="io-file" style="margin-top:6px">
+              <div class="path">figures/rp_vs_fs/city_quadrant_wt_map.png<br>figures/rp_vs_fs/city_quadrant_wt_scatter.png</div>
+              <div class="desc">Choropleth + two-panel scatter (full extent + zoomed); provincial capitals labelled</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUPPORTING -->
+    <div class="reveal">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--amber);margin-bottom:14px;font-weight:600">Supporting Pipelines</div>
+      <div class="grid2">
+        <div class="io-step">
+          <div class="io-step-header">
+            <div class="io-step-name">Accumulated Cost Distances</div>
+            <div class="io-step-script">accumulatedCost.R</div>
+          </div>
+          <div class="io-body">
+            <div class="io-col">
+              <div class="io-col-title">Inputs</div>
+              <div class="io-file">
+                <div class="path">data/processed/surface/friction_surface_china.tif</div>
+                <div class="desc">Step 2 output — 1820 full friction</div>
+              </div>
+              <div class="io-file" style="margin-top:5px">
+                <div class="path">data/administration/1911_fu_points/<br>&nbsp;&nbsp;Prefecture_1911_Point.TAB ⚠</div>
+                <div class="desc">270 Qing prefecture seat points · MapInfo TAB · Pulkovo 1942</div>
+              </div>
+            </div>
+            <div class="io-col">
+              <div class="io-col-title">Outputs</div>
+              <div class="io-file">
+                <div class="path">data/processed/surface/accum_cost/<br>&nbsp;&nbsp;pref_{SYS_ID}_{NAME_PY}.tif</div>
+                <div class="desc">270 per-prefecture cost TIFs (DEFLATE-compressed)</div>
+              </div>
+              <div class="io-file" style="margin-top:5px">
+                <div class="path">data/processed/surface/accum_cost/cost_matrix.csv</div>
+                <div class="desc">72,900 rows (270×270) · origin_sys_id, origin_name_ch/py, dest_*, cost_min</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="io-step">
+          <div class="io-step-header">
+            <div class="io-step-name">Ming Multimodal Network</div>
+            <div class="io-step-script">fs_trans.py</div>
+          </div>
+          <div class="io-body">
+            <div class="io-col">
+              <div class="io-col-title">Inputs</div>
+              <div class="io-file">
+                <div class="path">Ming_Routes_2016.shp + Ming_Stations_2016.shp ⚠</div>
+                <div class="desc">1,043 route segments · ~1,000 stations · EPSG:4326</div>
+              </div>
+              <div class="io-file" style="margin-top:5px">
+                <div class="path">ChinaHydro_NavNet.shp ⚠</div>
+                <div class="desc">7,602 river arcs · EPSG:2333 · GBK encoded</div>
+              </div>
+            </div>
+            <div class="io-col">
+              <div class="io-col-title">Outputs</div>
+              <div class="io-file">
+                <div class="path">data/processed/network/station_centrality.csv</div>
+                <div class="desc">Per-station: degree, betweenness, closeness centrality; sorted by betweenness</div>
+              </div>
+              <div class="io-file" style="margin-top:5px">
+                <div class="path">data/processed/network/multimodal_{nodes,edges}.gpkg</div>
+                <div class="desc">Graph nodes (type, coords) and edges (mode, weight, length_m)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CITATIONS -->
+    <div class="reveal" style="margin-top:28px">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--amber);margin-bottom:14px;font-weight:600">Key Citations</div>
+      <div class="grid2">
+        <div>
+          <div class="cite-block">
+            <span class="cite-title">Weiss et al. (2018) — Oxford MAP 2015 Friction Surface</span>
+            <span class="cite-ref">A global map of travel time to cities to assess inequalities in accessibility in 2015. <em>Nature</em>, 553, 333–336. doi:10.1038/nature25181</span>
+            <span class="cite-note">Provides Oxford MAP 2015 reference surface; speed survey used for PNV class calibration</span>
+          </div>
+          <div class="cite-block">
+            <span class="cite-title">Klein Goldewijk et al. (2017) — HYDE 3.3</span>
+            <span class="cite-ref">Anthropogenic land use estimates for the Holocene – HYDE 3.2. <em>Earth System Science Data</em>, 9(2), 927–953. doi:10.5194/essd-9-927-2017</span>
+            <span class="cite-note">Human land-use fractions (cropland, grazing, urban) for 1820 and 2015</span>
+          </div>
+          <div class="cite-block">
+            <span class="cite-title">Wu et al. (2025) — Updated Landcover Speed Survey</span>
+            <span class="cite-ref">Measuring global human accessibility to essential daily necessities and services. <em>Nature Communications</em>. doi:10.1038/s41467-025-65732-w</span>
+            <span class="cite-note">Speed calibration comparison; cropland 2.50, built-up 5.00, grassland 4.86 km/h</span>
+          </div>
+          <div class="cite-block">
+            <span class="cite-title">Cattaneo et al. (2024) — Multi-Tier City Framework</span>
+            <span class="cite-ref">Primary theoretical inspiration for nested city/city-region hierarchy. Uses friction surface to redefine multi-tier city analysis.</span>
+            <span class="cite-note">docs/papers/Cattaneo2024_MultiTierCity.pdf</span>
+          </div>
+        </div>
+        <div>
+          <div class="cite-block">
+            <span class="cite-title">Tobler, W. (1993) — Hiking Function</span>
+            <span class="cite-ref">Three presentations on geographical analysis and modeling. NCGIA Technical Report 93-1. Formula: speed = 5.0 × exp(−3.5 × |tan(θ) + 0.05|) km/h</span>
+            <span class="cite-note">Base 5 km/h (conservative laden travel; Tobler's original = 6 km/h unloaded)</span>
+          </div>
+          <div class="cite-block">
+            <span class="cite-title">CHGIS V6 — Harvard/Fudan (2016)</span>
+            <span class="cite-ref">CHGIS, Version: 6. Fairbank Center for Chinese Studies, Harvard University &amp; Center for Historical Geographical Studies, Fudan University, 2016.</span>
+            <span class="cite-note">1820 Qing prefecture boundary · 1911 prefecture seat points · Ming courier roads &amp; stations · ChinaHydro_NavNet · Free for academic research; no commercial use</span>
+          </div>
+          <div class="cite-block">
+            <span class="cite-title">Kim, Nanny (2010) — Mountain Rivers, Mountain Roads</span>
+            <span class="cite-ref">Transport in Southwest China, 1700–1850. Leiden: Brill. ISBN 978-90-04-18024-5.</span>
+            <span class="cite-note">Speed calibration for courier roads (6 km/h) and navigable rivers (10 km/h); Qing SW transport data in data/transportation/qing_transportation_merged/</span>
+          </div>
+          <div class="cite-block">
+            <span class="cite-title">USGS (1997) — GTOPO30 DEM</span>
+            <span class="cite-ref">Global 30 Arc-Second Elevation Data Set. USGS EROS Center, Sioux Falls, SD. doi:10.5066/F7DF6PQS</span>
+            <span class="cite-note">data/mn30_grd/ · ArcInfo Grid · 30 arcsec WGS84 · Jensen's inequality: compute Tobler at native 1 km, not aggregated slope</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GUIDE -->
+<section id="guide">
+  <div class="section-inner">
+    <div class="section-label reveal">Onboarding Guide</div>
+    <h2 class="section-title reveal">outline.md — Technical Reference</h2>
+    <p class="section-sub reveal" style="margin-bottom:36px">
+      Full pipeline documentation for new contributors. Source: <code style="font-family:var(--mono);font-size:12px;color:var(--amber)">outline.md</code>.
+      For design decisions behind each step, see <code style="font-family:var(--mono);font-size:12px;color:var(--amber)">scripts/FS/method.md</code>.
+    </p>
+
+    <div class="reveal" style="margin-bottom:32px">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--amber);margin-bottom:14px;font-weight:600">What We Are Building</div>
+      <div style="padding:18px 20px;background:var(--card);border:1px solid var(--border);border-radius:12px;font-size:14px;color:#b0c4d8;line-height:1.8">
+        We model how pre-modern transportation networks shaped urban vitality and decline across China. The core question: does <strong style="color:var(--text)">travel friction</strong> — terrain, land cover, rivers, and courier roads — predict where population concentrated and why some cities thrived while others declined?<br><br>
+        Comparing the <strong style="color:var(--amber2)">Qing era (c. 1820)</strong> against the <strong style="color:var(--blue)">present (2015–2023)</strong> at two scales:<br>
+        <strong style="color:#c0d0e0">Cells</strong> — every 5-arcmin pixel classified into a 2×2 quadrant (friction change × population share change)<br>
+        <strong style="color:#c0d0e0">Cities</strong> — 368 GADM level-2 units aggregated from cell-level quadrants
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-bottom:32px">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--amber);margin-bottom:14px;font-weight:600">Folder Structure (key paths)</div>
+      <div class="code-block" style="line-height:1.9">
+AncientCity/<br>
+├── scripts/FS/          <span class="cm">← active pipeline (run in order)</span><br>
+├── scripts/method.md    <span class="cm">← master pipeline documentation</span><br>
+├── data/<br>
+│   ├── mn30_grd/                  <span class="cm">← GTOPO30 DEM</span><br>
+│   ├── HYDE3.3/                   <span class="cm">← historical landcover rasters</span><br>
+│   ├── processed/surface/         <span class="cm">← friction rasters (Steps 1–2 outputs)</span><br>
+│   ├── rp_vs_fs/                  <span class="cm">← RAG rasters + quadrant outputs</span><br>
+│   ├── population_comparison/     <span class="cm">← CE population TIFs (1820, 2023)</span><br>
+│   ├── transportation/            <span class="cm">← navigable rivers, Ming courier routes</span><br>
+│   └── administration/            <span class="cm">← CHGIS + GADM boundaries</span><br>
+├── figures/<br>
+│   ├── frictionsurface/           <span class="cm">← friction maps (Steps 1–3)</span><br>
+│   └── rp_vs_fs/                  <span class="cm">← quadrant maps (Steps 4–5)</span><br>
+└── docs/papers/                   <span class="cm">← all literature</span>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-bottom:32px">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--amber);margin-bottom:14px;font-weight:600">Active Pipeline — scripts/FS/ (run in order)</div>
+      <table class="tbl">
+        <thead><tr><th>Step</th><th>Script</th><th>Input</th><th>Output</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--amber2);font-weight:600">1</td><td style="font-family:var(--mono);color:#80a8d8">frictionSurface.R</td><td style="color:var(--muted)">GTOPO30 DEM</td><td style="font-family:var(--mono);font-size:10px;color:var(--dim)">friction_tobler_elev_30m.tif</td></tr>
+          <tr><td style="color:var(--amber2);font-weight:600">2</td><td style="font-family:var(--mono);color:#80a8d8">frictionSurface_landcover.R</td><td style="color:var(--muted)">terrain + HYDE 3.3 1820 + transport</td><td style="font-family:var(--mono);font-size:10px;color:var(--dim)">friction_surface_china.tif</td></tr>
+          <tr><td style="color:var(--amber2);font-weight:600">2b</td><td style="font-family:var(--mono);color:#80a8d8">frictionSurface_netlandcover.R</td><td style="color:var(--muted)">terrain + HYDE 3.3 1820 &amp; 2015, no transport</td><td style="font-family:var(--mono);font-size:10px;color:var(--dim)">friction_netlc_{1820,2015}.tif</td></tr>
+          <tr><td style="color:var(--amber2);font-weight:600">3</td><td style="font-family:var(--mono);color:#80a8d8">rfs_comp.R</td><td style="color:var(--muted)">Steps 2 + 2b + Oxford MAP 2015</td><td style="font-family:var(--mono);font-size:10px;color:var(--dim)">4-panel RAG decomposition</td></tr>
+          <tr><td style="color:var(--amber2);font-weight:600">4</td><td style="font-family:var(--mono);color:#80a8d8">rp_vs_fs.R</td><td style="color:var(--muted)">sf_RAG.tif + CE population rasters</td><td style="font-family:var(--mono);font-size:10px;color:var(--dim)">quadrant.tif + maps</td></tr>
+          <tr><td style="color:var(--amber2);font-weight:600">5</td><td style="font-family:var(--mono);color:#80a8d8">city_quadrant_agg.R</td><td style="color:var(--muted)">quadrant.tif + GADM level-2</td><td style="font-family:var(--mono);font-size:10px;color:var(--dim)">city_quadrant.csv + .geojson</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="reveal" style="margin-bottom:32px">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--amber);margin-bottom:14px;font-weight:600">Landcover Speed Assignment (Step 2)</div>
+      <div class="grid2">
+        <div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:8px;font-weight:500">HYDE 3.3 human land-use speeds</div>
+          <table class="tbl">
+            <thead><tr><th>Category</th><th>Speed (km/h)</th></tr></thead>
+            <tbody>
+              <tr><td style="color:#c0d0e0">Cropland</td><td style="font-family:var(--mono);color:#8db85a">2.50</td></tr>
+              <tr><td style="color:#c0d0e0">Grazing land</td><td style="font-family:var(--mono);color:#8db85a">4.86</td></tr>
+              <tr><td style="color:#c0d0e0">Urban</td><td style="font-family:var(--mono);color:#8db85a">5.00</td></tr>
+            </tbody>
+          </table>
+          <div style="margin-top:14px;font-size:11px;color:var(--muted);margin-bottom:8px;font-weight:500">Transport overrides (higher priority wins)</div>
+          <table class="tbl">
+            <thead><tr><th>Layer</th><th>Speed</th><th>Priority</th></tr></thead>
+            <tbody>
+              <tr><td style="color:#c0d0e0">Ming courier roads</td><td style="font-family:var(--mono);color:var(--amber2)">6.0 km/h</td><td style="color:#c08040">Higher</td></tr>
+              <tr><td style="color:#c0d0e0">Navigable rivers</td><td style="font-family:var(--mono);color:var(--amber2)">10.0 km/h</td><td style="color:#7090c0">Lower</td></tr>
+            </tbody>
+          </table>
+          <div class="formula" style="margin-top:10px">
+            ws = cf×2.50 + gf×4.86 + uf×5.00<br>
+            &nbsp;&nbsp;&nbsp;+ other_frac × pnv_speed_cell<br>
+            fr_lc = fr_terrain × (5.0 / ws)
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:8px;font-weight:500">PNV 15-class IGBP natural-vegetation speeds<br><code style="font-family:var(--mono);font-size:10px;color:var(--dim)">data/potveg_nc/vegtype_5min.nc</code></div>
+          <table class="tbl" style="font-size:11px">
+            <thead><tr><th>#</th><th>Description</th><th>km/h</th></tr></thead>
+            <tbody>
+              <tr><td style="color:var(--dim)">1</td><td style="color:var(--muted)">Evergreen Needleleaf Forest</td><td style="font-family:var(--mono);color:#8db85a">3.24</td></tr>
+              <tr><td style="color:var(--dim)">2</td><td style="color:var(--muted)">Evergreen Broadleaf Forest</td><td style="font-family:var(--mono);color:#c06060">1.62</td></tr>
+              <tr><td style="color:var(--dim)">3</td><td style="color:var(--muted)">Deciduous Needleleaf Forest</td><td style="font-family:var(--mono);color:#8db85a">3.24</td></tr>
+              <tr><td style="color:var(--dim)">4</td><td style="color:var(--muted)">Deciduous Broadleaf Forest</td><td style="font-family:var(--mono)">4.00</td></tr>
+              <tr><td style="color:var(--dim)">5</td><td style="color:var(--muted)">Mixed Forest</td><td style="font-family:var(--mono);color:#8db85a">3.24</td></tr>
+              <tr><td style="color:var(--dim)">6</td><td style="color:var(--muted)">Closed Shrublands</td><td style="font-family:var(--mono)">3.00</td></tr>
+              <tr><td style="color:var(--dim)">7</td><td style="color:var(--muted)">Open Shrublands</td><td style="font-family:var(--mono)">4.20</td></tr>
+              <tr><td style="color:var(--dim)">8</td><td style="color:var(--muted)">Woody Savannas</td><td style="font-family:var(--mono);color:#60b870">4.86</td></tr>
+              <tr><td style="color:var(--dim)">9</td><td style="color:var(--muted)">Savannas</td><td style="font-family:var(--mono);color:#60b870">4.86</td></tr>
+              <tr><td style="color:var(--dim)">10</td><td style="color:var(--muted)">Grasslands</td><td style="font-family:var(--mono);color:#60b870">4.86</td></tr>
+              <tr><td style="color:var(--dim)">11</td><td style="color:var(--muted)">Permanent Wetlands</td><td style="font-family:var(--mono);color:#c06060">2.00</td></tr>
+              <tr><td style="color:var(--dim)">12</td><td style="color:var(--muted)">Croplands</td><td style="font-family:var(--mono)">2.50</td></tr>
+              <tr><td style="color:var(--dim)">13</td><td style="color:var(--muted)">Cropland/Natural Veg. Mosaic</td><td style="font-family:var(--mono)">3.24</td></tr>
+              <tr><td style="color:var(--dim)">14</td><td style="color:var(--muted)">Snow and Ice</td><td style="font-family:var(--mono);color:#c06060">1.62</td></tr>
+              <tr><td style="color:var(--dim)">15</td><td style="color:var(--muted)">Barren or Sparsely Vegetated</td><td style="font-family:var(--mono)">3.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-bottom:32px">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--amber);margin-bottom:14px;font-weight:600">Key Technical Gotchas</div>
+      <table class="tbl">
+        <thead><tr><th>Issue</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td style="color:#c0c8d8">HYDE 3.3 TIFs have no embedded CRS</td><td style="color:var(--muted);font-family:var(--mono);font-size:10.5px">Force EPSG:4326 before any reprojection</td></tr>
+          <tr><td style="color:#c0c8d8">HYDE OGC CRS84 → LCC warp failure</td><td style="color:var(--muted)">Compute fractions in native WGS84 first; project dimensionless fractions</td></tr>
+          <tr><td style="color:#c0c8d8"><code style="font-size:10px">1820府级界线</code> path has Chinese characters</td><td style="color:var(--muted);font-family:var(--mono);font-size:10.5px">file.copy() TAB files to ASCII tempdir() before st_read()</td></tr>
+          <tr><td style="color:#c0c8d8"><code style="font-size:10px">PII_Boun_1820_Pref.TAB</code> degenerate rings</td><td style="color:var(--muted);font-family:var(--mono);font-size:10.5px">st_make_valid() |&gt; st_collection_extract("POLYGON")</td></tr>
+          <tr><td style="color:#c0c8d8">HYDE downsampling vs upsampling</td><td style="color:var(--muted)">Fine→coarse: Resampling.sum · Coarse→fine: Resampling.nearest</td></tr>
+          <tr><td style="color:#c0c8d8">Oxford MAP global extent vs limited 1820 surface</td><td style="color:var(--muted)">Re-derive china_disp_v from f_1820 non-NA footprint after loading</td></tr>
+          <tr><td style="color:#c0c8d8">R scripts in scripts/FS/ need 3× dirname()</td><td style="color:var(--muted)">3 levels deep from AncientCity/ — set project root explicitly</td></tr>
+          <tr><td style="color:#c0c8d8">pacman not installed on this machine</td><td style="color:var(--muted)">Use library(pkg) directly — pacman::p_load() fails immediately</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="reveal" style="margin-bottom:32px">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--amber);margin-bottom:14px;font-weight:600">Running the Pipeline</div>
+      <div class="code-block">
+<span class="cm"># Prerequisites: terra, sf, rnaturalearth, tidyverse</span><br>
+<span class="cm"># Use library(pkg) directly — pacman::p_load() not available on this machine</span><br><br>
+<span class="kw">cd</span> /path/to/AncientCity<br><br>
+Rscript scripts/FS/frictionSurface.R              <span class="cm"># Step 1  — terrain friction</span><br>
+Rscript scripts/FS/frictionSurface_landcover.R    <span class="cm"># Step 2  — 1820 LC + transport</span><br>
+Rscript scripts/FS/frictionSurface_netlandcover.R <span class="cm"># Step 2b — net LC (no transport)</span><br>
+Rscript scripts/FS/rfs_comp.R                     <span class="cm"># Step 3  — RAG decomposition</span><br>
+Rscript scripts/FS/rp_vs_fs.R                     <span class="cm"># Step 4  — pixel quadrants</span><br>
+Rscript scripts/FS/city_quadrant_agg.R            <span class="cm"># Step 5  — city aggregation</span>
+      </div>
+      <div style="margin-top:10px;font-size:12px;color:var(--dim)">Full pipeline documentation: <code style="font-family:var(--mono);color:var(--amber)">scripts/FS/method.md</code> &nbsp;·&nbsp; Task tracking: <code style="font-family:var(--mono);color:var(--amber)">agenda.md</code></div>
+    </div>
+
+    <div class="reveal">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--amber);margin-bottom:14px;font-weight:600">Literature — docs/papers/</div>
+      <table class="tbl">
+        <thead><tr><th>File</th><th>Citation</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td style="font-family:var(--mono);font-size:10px;color:var(--amber)">Cattaneo2024_MultiTierCity.pdf</td><td style="color:var(--muted)">Cattaneo, M., et al. (2024). Multi-tier city framework.</td><td style="color:var(--dim)">Core theoretical framework — nested city/city-region hierarchy</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:10px;color:var(--amber)">nature25181.pdf</td><td style="color:var(--muted)">Weiss, D. J., et al. (2018). A global map of travel time. <em>Nature</em>, 553.</td><td style="color:var(--dim)">Oxford MAP 2015 reference surface — Step 3</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:10px;color:var(--amber)">Measuring global human accessibility…</td><td style="color:var(--muted)">Wu, S., et al. (2025). <em>Nature Communications</em>. doi:10.1038/s41467-025-65732-w</td><td style="color:var(--dim)">Updated landcover speed survey; calibration</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:10px;color:var(--amber)">Verbavatz and Barthelemy 2020…</td><td style="color:var(--muted)">Verbavatz, V., &amp; Barthelemy, M. (2020). The growth equation of cities. <em>Nature</em>, 587.</td><td style="color:var(--dim)">City growth modelling</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:10px;color:var(--amber)">The universal visitation law…</td><td style="color:var(--muted)">Schläpfer et al. — universal mobility scaling law.</td><td style="color:var(--dim)">Human mobility theory</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:10px;color:var(--amber)">NannyKim.pdf</td><td style="color:var(--muted)">Kim, Nanny. <em>Mountain Rivers, Mountain Roads</em>. Brill, 2010.</td><td style="color:var(--dim)">Speed calibration: courier + rivers; Qing SW transport</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:10px;color:var(--amber)">中国历代户口…pdf</td><td style="color:var(--muted)">Liang Fangzhong (梁方仲). Shanghai People's Press, 1980. Series 1.88.</td><td style="color:var(--dim)">Qing Jiaqing 1820 prefecture population density</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:10px;color:var(--amber)">万历会计录</td><td style="color:var(--muted)"><em>万历会计录</em> — Ming Wanli fiscal compendium.</td><td style="color:var(--dim)">Ming fiscal data — tribute grain flux proxy</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:10px;color:var(--amber)">过去千年中国耕地…pdf</td><td style="color:var(--muted)">Chinese cropland grid reconstruction, past millennium.</td><td style="color:var(--dim)">Historical land use; complements HYDE 3.3</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:10px;color:var(--amber)">过去千年中国森林和草地…pdf</td><td style="color:var(--muted)">Chinese forest and grassland reconstruction, past millennium.</td><td style="color:var(--dim)">Historical land cover; complements HYDE 3.3</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div>
+    <strong>The Death and Lives of Great Ancient Cities</strong><br>
+    Shiyue Zhang · Aiyu Zheng · Mingzhen Lu
+  </div>
+  <div style="text-align:right">
+    <div>Inspired by <strong>Cattaneo et al. 2024</strong> — Multi-Tier City Framework</div>
+    <div style="margin-top:2px">CHGIS V6 · Harvard / Fudan · Academic research only</div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+  });
+});
+
+// Year selector for Time Series tab
+document.querySelectorAll('.yr-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.yr-btn').forEach(b=>b.classList.remove('yr-active'));
+    document.querySelectorAll('.yr-panel').forEach(p=>p.classList.remove('yr-visible'));
+    btn.classList.add('yr-active');
+    document.getElementById('yr-panel-'+btn.dataset.yr).classList.add('yr-visible');
+  });
+});
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.06,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+window.addEventListener('scroll',()=>{
+  const pos=window.scrollY+80;
+  document.querySelectorAll('section[id]').forEach(s=>{
+    if(pos>=s.offsetTop&&pos<s.offsetTop+s.offsetHeight){
+      document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+      const act=document.querySelector(`.nav-links a[href="#${s.id}"]`);
+      if(act)act.classList.add('active');
+    }
+  });
+},{passive:true});
+</script>
+</body>
+</html>
